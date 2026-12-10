@@ -200,7 +200,7 @@
     const u = SVU.user();
     if (u) {
       host.innerHTML =
-        '<span class="user-chip" title="Approximately you">🎓 ' + escapeHtml(u.name) + "</span>" +
+        '<span class="user-chip" title="Approximately you">' + escapeHtml(u.name) + "</span>" +
         '<a href="#" id="svuSignOut" title="Sign out (progress is kept; we are not monsters)">Sign out</a>';
       document.getElementById("svuSignOut").addEventListener("click", function (e) {
         e.preventDefault();

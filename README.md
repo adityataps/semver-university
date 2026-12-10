@@ -1,4 +1,4 @@
-# 🎓 SemVer University
+# SemVer University
 
 **A joke certification for semantic versioning — fake university, real curriculum.**
 
@@ -21,7 +21,7 @@ PDF certificate with a rank, a seal, and zero verification infrastructure.
 | Progress tracking | localStorage — lessons mark themselves viewed on load (attendance is automatic) |
 | Final exam | 12-question pool, 10 drawn per attempt, 8 to pass, explanations after every answer |
 | Certificate | Client-side PDF via jsPDF (CDN) — name, score, rank, cert ID, seal, signatures |
-| Ranks | Certified Bump Wizard (100%) · Senior Patch Magus (≥90%) · Competent Minor Overlord (≥80%) |
+| Ranks | Exemplary Alignment (100%) · Substantial Alignment (≥90%) · Adequate Alignment (≥80%) — formerly wizardry, now paperwork |
 | 404 page | "Version Not Found" — deprecated in v1.0.0, will not be re-released |
 
 ## Why no backend?
