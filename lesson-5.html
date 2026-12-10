@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Release Hygiene — SemVer University</title>
+<meta name="description" content="Immutable tags, changelogs, deprecation etiquette, and the fine art of the yank.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="crumbs"><a href="../index.html#curriculum">Curriculum</a> · Lesson 5 of 5 · approx. 7 minutes</p>
+  <h1>Release Hygiene <span class="muted">(The Etiquette of the Bump)</span></h1>
+  <p class="lede">Knowing the rules is semver. Living the rules is release hygiene. The difference is
+    usually discovered at 3 a.m., in a production incident, by someone else's code.</p>
+
+  <article>
+    <h2>Published versions are immutable</h2>
+    <p>Once a version is published, it is <strong>forever</strong>. Never move a tag, never re-publish
+      the same version with different code, never delete what consumers have already installed. If a
+      published version is broken, the remedies are: ship a fixed version, <em>deprecate</em> the broken
+      one with a pointer to the fix, and (where the registry supports it) yank it from default
+      resolution. Deprecate, don't delete.</p>
+    <div class="callout fun">
+      A published version tag is like a tweet: once it's out, it belongs to everyone. You can't take it
+      back — you can only deprecate it.
+    </div>
+    <p>This is also why this university's certificates are immutable. Institutional consistency is not
+      a feature. It's a personality disorder with a seal on it.</p>
+
+    <h2>The changelog is the human face of semver</h2>
+    <p>A version number tells a machine what changed. A changelog tells <em>humans</em> why. Keep one —
+      the <a href="https://keepachangelog.com">Keep a Changelog</a> shape (Added / Changed / Deprecated /
+      Removed / Fixed / Security) maps almost one-to-one onto semver bumps, which is not a coincidence:
+      both exist to make change legible.</p>
+    <pre><code>## [1.4.0] - 2026-12-10
+### Added
+- parseDate() accepts an optional locale argument (#142)
+### Deprecated
+- parseDate.unsafe() — will be removed in 2.0.0
+### Fixed
+- Leap-year handling in parseDate() (#139)</code></pre>
+    <p>Every bump deserves a line. A changelog you can't write is a changelog you didn't need — and
+      possibly a release process you don't understand yet.</p>
+
+    <h2>Deprecation etiquette</h2>
+    <p>Deprecation is semver's grace period mechanism, and it follows the bump rules precisely:</p>
+    <ul>
+      <li><strong>Deprecating</strong> something is a MINOR-safe act: you announce, warn, and keep it working.
+        Mark it in docs, emit runtime warnings, add a changelog entry.</li>
+      <li><strong>Removing</strong> it is breaking — so removal belongs in the next MAJOR, no exceptions,
+        deprecated or not. (This is exam question territory. The Council is watching.)</li>
+    </ul>
+    <p>The sequence is the contract: deprecate in N, remove in N+1 major. Skipping the deprecation step
+      converts a polite MAJOR into an ambush.</p>
+
+    <h2>Tags, commits, and evidence</h2>
+    <p>The version tag is the contract; the commit it points at is the evidence. Annotated, signed tags
+      are cheap insurance: they prove <em>which</em> code a version was, even if history gets rewritten
+      upstream (which, per the first rule, it shouldn't — but consumers can't enforce that, only detect it).</p>
+
+    <h2>The release checklist</h2>
+    <ol>
+      <li>Decide the bump from the <em>change</em>, not from momentum. (Lesson 2.)</li>
+      <li>Update the changelog — same commit or same release, never "later."</li>
+      <li>Tag the commit. Annotated. Signed, if you believe in signatures.</li>
+      <li>Publish. Then <strong>stop</strong>. Resist the urge to bump again "just because."</li>
+      <li>Announce, if anyone is listening. Deprecate what needs deprecating.</li>
+    </ol>
+    <div class="callout">
+      <b>Final Council wisdom:</b> you are now ready for the Final Examination. The Council of Patch
+      Numbers wishes you luck. It has no opinion about your chances.
+    </div>
+  </article>
+
+  <div class="video-slot">
+    🎬 <b>Lecture video (in storyboard):</b> "The Yank" — a courtroom drama where a version tag is put
+    on trial for rewriting history. See <code>videos/storyboards/lesson-5.md</code>.
+  </div>
+
+  <div class="takeaway">
+    <h3>🎓 Key takeaways</h3>
+    <ul>
+      <li>Published versions are immutable: deprecate and supersede, never rewrite.</li>
+      <li>Changelogs map onto semver bumps; a version without a story is just noise.</li>
+      <li>Deprecate in a MINOR, remove in the next MAJOR. The sequence is the contract.</li>
+      <li>Tag the evidence. Signed, annotated tags survive history you don't control.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a class="btn" href="lesson-4.html">← Lesson 4</a>
+    <a class="btn btn-gold" href="quiz.html">🎓 Take the Final Exam →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
