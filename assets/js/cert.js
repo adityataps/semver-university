@@ -17,6 +17,34 @@
   var COURSE = "Semantic Versioning: From Zero to Breaking Change";
   var CREDENTIAL = "Principal SemVer Practitioner";
 
+  /* Stylized signature squiggles: absolute cubic-bezier points in a 140x30
+     box (baseline y=27). One geometry source feeds both the SVG preview and
+     the PDF strokes, so preview and certificate cannot drift apart. */
+  var SCRAWL_A = { m: [6, 25], segs: [
+    [9, 12, 14, 7, 19, 13], [23, 17, 19, 25, 23, 26], [27, 27, 31, 15, 37, 17],
+    [41, 18, 40, 26, 46, 25], [52, 24, 55, 11, 61, 13], [65, 14, 63, 25, 69, 24],
+    [78, 23, 88, 20, 98, 22], [112, 24, 126, 25, 134, 19] ] };
+  var SCRAWL_B = { m: [8, 23], segs: [
+    [13, 9, 22, 8, 25, 17], [27, 24, 21, 27, 26, 27], [32, 27, 37, 11, 45, 15],
+    [51, 18, 48, 26, 56, 25], [63, 24, 66, 12, 73, 14], [79, 16, 77, 25, 85, 24],
+    [97, 23, 108, 26, 118, 22], [125, 19, 130, 18, 134, 21] ] };
+  function scrawlSvgPath(sc) {
+    var d = "M " + sc.m[0] + " " + sc.m[1];
+    sc.segs.forEach(function (s) {
+      d += " C " + s[0] + " " + s[1] + " " + s[2] + " " + s[3] + " " + s[4] + " " + s[5];
+    });
+    return d;
+  }
+  function scrawlSegments(sc) {
+    var segs = [];
+    var prev = sc.m;
+    sc.segs.forEach(function (s) {
+      segs.push([s[0] - prev[0], s[1] - prev[1], s[2] - prev[0], s[3] - prev[1], s[4] - prev[0], s[5] - prev[1]]);
+      prev = [s[4], s[5]];
+    });
+    return segs;
+  }
+
   /* ---------------- preview ---------------- */
 
   function renderPreview(exam) {
@@ -41,14 +69,17 @@
       '<div class="cert-lower">' +
       '<div class="cert-seal"><span class="s1">SEAL OF ISSUE</span><span class="s2">SVU</span><span class="s3">EST. 1.0.0</span></div>' +
       '<div class="cert-sigs">' +
-      '<div class="sig">Registrar, Office of Version Integrity</div>' +
-      '<div class="sig">Chair, Board of Examiners</div>' +
+      '<div class="sig"><svg class="sig-ink" viewBox="0 0 140 30" aria-hidden="true"><path d="' +
+        scrawlSvgPath(SCRAWL_A) + '"/></svg><span>Registrar, Office of Version Integrity</span></div>' +
+      '<div class="sig"><svg class="sig-ink" viewBox="0 0 140 30" aria-hidden="true"><path d="' +
+        scrawlSvgPath(SCRAWL_B) + '"/></svg><span>Chair, Board of Examiners</span></div>' +
       "</div>" +
       "</div>" +
       '<p class="cert-fineprint">SemVer University is not accredited by any accrediting body, including the Accrediting Bureau ' +
       "of Accreditors (est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence. " +
       "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is never " +
-      "revised, only deprecated. No refunds; no payment was taken.</p>" +
+      "revised, only deprecated. No refunds; no payment was taken. The signature marks above are decorative, non-unique, " +
+      "and witness nothing.</p>" +
       "</div>" +
       '<div class="cert-actions">' +
       '<button class="btn btn-gold btn-big" id="downloadBtn">Download PDF Certificate</button>' +
@@ -244,9 +275,17 @@
       centeredAt("EST. 1.0.0", cx, cy + 20, ["times", "normal"], 6.5, GRAY, 0.5);
     })(165, 452);
 
-    /* signatures — titles, not personalities */
-    [[470, "Registrar, Office of Version Integrity"], [640, "Chair, Board of Examiners"]].forEach(function (s) {
+    /* signatures — titles, not personalities. The squiggles are vector
+       curves from the same geometry the preview renders, so the certificate
+       finally has ink on the line. */
+    doc.setLineCap("round");
+    doc.setLineJoin("round");
+    [[470, "Registrar, Office of Version Integrity", SCRAWL_A],
+     [640, "Chair, Board of Examiners", SCRAWL_B]].forEach(function (s) {
       doc.setDrawColor(INK[0], INK[1], INK[2]);
+      doc.setLineWidth(1.3);
+      // box baseline (y=27) sits 2pt above the signature line at y=468
+      doc.lines(scrawlSegments(s[2]), s[2].m[0] + s[0] - 70, s[2].m[1] + 439, [1, 1], "S");
       doc.setLineWidth(0.8);
       doc.line(s[0] - 70, 468, s[0] + 70, 468);
       doc.setFont("times", "italic");
@@ -263,7 +302,8 @@
     );
     wrapCentered(
       "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is " +
-      "never revised, only deprecated. No refunds; no payment was taken.",
+      "never revised, only deprecated. No refunds; no payment was taken. The signature marks above are decorative, " +
+      "non-unique, and witness nothing.",
       660, ["helvetica", "normal"], 7, GRAY, 548, 10
     );
 
