@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · MAJOR.MINOR.PATCH — SemVer University</title>
+<meta name="description" content="The three numbers, what each one commits to, and the subtle art of the behavior change.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="crumbs"><a href="../index.html#curriculum">Curriculum</a> · Lesson 2 of 5 · approx. 8 minutes</p>
+  <h1>MAJOR.MINOR.PATCH <span class="muted">(The Three Numbers)</span></h1>
+  <p class="lede">Given a version number in the format MAJOR.MINOR.PATCH, increment the:
+    MAJOR when you make incompatible API changes, MINOR when you add functionality in a
+    backward-compatible manner, and PATCH when you make backward-compatible bug fixes.
+    — the actual spec, minus the drama.</p>
+
+  <article>
+    <h2>The public API is the contract</h2>
+    <p>Before any bumping rules work, you need to know <em>what</em> you're promising about. Semver's
+      answer: the <strong>public API</strong> — everything exported or documented. Anything not exported
+      or documented is private and may change at any time, which the spec notes with the diplomatic
+      phrase "at the developer's discretion."</p>
+    <div class="callout">
+      <b>Translation:</b> if your README shows it, it's a contract. If it's in a <code>_private/</code>
+      folder, it's none of anyone's business. Define your API surface deliberately — the version numbers
+      inherit their meaning from whatever you decide is "public."
+    </div>
+
+    <h2>The three commitments</h2>
+    <h3>PATCH — x.y.Z ↑</h3>
+    <p>Backward-compatible bug fixes. The contract is unchanged; you just kept it better.
+      Crash fixes, performance fixes, security fixes that don't alter behavior for correct code.</p>
+    <pre><code>1.2.3  →  1.2.4
+// Fixed: parseDate() threw on leap years. It now... parses leap years.
+// Nobody's code changes. Everybody's tests pass. Nobody throws. Beautiful.</code></pre>
+
+    <h3>MINOR — x.Y.0 ↑</h3>
+    <p>Backward-compatible functionality. You may add new exports, new optional parameters, new
+      endpoints — anything existing consumers can ignore. The PATCH resets to 0: a new minor is a
+      fresh start, not a continuation of the old bug-fix line.</p>
+    <pre><code>1.2.4  →  1.3.0
+// Added: parseDate() now accepts an optional `locale` argument.
+// Old calls (parseDate(s)) work exactly as before. New calls get a toy.</code></pre>
+
+    <h3>MAJOR — X.0.0 ↑</h3>
+    <p>Incompatible API changes. Renames, removals, changed signatures, changed defaults, changed
+      semantics. The MAJOR resets everything below it. This is the number that makes dependency
+      managers weep — correctly, because it's <em>supposed</em> to make you pause.</p>
+    <pre><code>1.3.0  →  2.0.0
+// Changed: parseDate() now returns a Temporal.Instant instead of a Date.
+// Same name. Same arguments. Completely different promise. THAT is breaking.</code></pre>
+
+    <h2>The subtle killer: behavior changes</h2>
+    <p>The most common semver violation isn't a rename — it's a signature that stays identical while
+      the <em>behavior</em> changes. A function that used to return <code>null</code> on missing input
+      and now returns <code>[]</code> breaks every consumer doing <code>if (x === null)</code>, without
+      touching the API surface at all.</p>
+    <div class="callout warn">
+      <b>Rule of thumb:</b> ask "would a consumer's existing code keep working <em>and keep meaning the
+      same thing</em>?" If the answer is no — same signature, different outcome — it's a MAJOR.
+      Backward compatibility is about semantics, not syntax.
+    </div>
+
+    <h2>What about before 1.0.0?</h2>
+    <p>The spec says: major version 0 is for <strong>initial development</strong>. Everything is
+      unstable, anything may change at any time, and no compatibility guarantees apply. Start at
+      <code>0.0.1</code>, iterate honestly, and ship <code>1.0.0</code> when the API stabilizes —
+      because from 1.0.0 onward, every break is a deliberate, announced MAJOR, and the world is
+      watching.</p>
+    <div class="callout fun">
+      <b>Council mnemonic:</b> PATCH — it was always a bug. MINOR — it was always a feature.
+      MAJOR — it was always broken. For you.
+    </div>
+  </article>
+
+  <div class="video-slot">
+    🎬 <b>Lecture video (in storyboard):</b> "The Bump Ceremony" — three animated number slots and
+    one very confused consumer. See <code>videos/storyboards/lesson-2.md</code>.
+  </div>
+
+  <div class="takeaway">
+    <h3>🎓 Key takeaways</h3>
+    <ul>
+      <li>Define the public API first; version numbers only mean what the contract covers.</li>
+      <li>PATCH = fix, MINOR = add, MAJOR = break — and each resets the numbers below it.</li>
+      <li>Behavior changes are breaking even when the signature isn't. Semantics &gt; syntax.</li>
+      <li>0.y.z means "initial development: no promises." 1.0.0 means "the promises start now."</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a class="btn" href="lesson-1.html">← Lesson 1</a>
+    <a class="btn btn-gold" href="lesson-3.html">Next: Pre-releases, Metadata &amp; Ranges →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
