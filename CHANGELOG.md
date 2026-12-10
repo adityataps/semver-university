@@ -9,6 +9,20 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
+### Changed
+- The credential is now the **Principal SemVer Practitioner** (formerly
+  "Certificate of Semantic Versioning Mastery"). The Council has spoken;
+  it remains unavailable for comment.
+
+### Fixed
+- "Attempt #NaN" is now impossible: the attempts counter validates its
+  storage value like everything else does.
+- `buildPdfDataUri` spy now patches `jsPDF.API` as well as the prototype —
+  jsPDF copies API methods onto instances at construction, so the
+  prototype-only patch never fired and the data-URI capture returned null.
+
 ## [1.0.1] - 2026-12-10
 
 ### Fixed
@@ -37,6 +51,7 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/adityataps/semver-university/releases/tag/v1.1.0
 [1.0.1]: https://github.com/adityataps/semver-university/releases/tag/v1.0.1
 [1.0.0]: https://github.com/adityataps/semver-university/releases/tag/v1.0.0
