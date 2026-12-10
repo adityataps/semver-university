@@ -1,6 +1,6 @@
 /* ============================================================
    SemVer University — Final Examination engine.
-   12-question pool, 10 drawn per attempt, 8 to pass.
+   13-question pool, 10 drawn per attempt, 8 to pass.
    The Office of Version Integrity believes in retryability.
    ============================================================ */
 
@@ -8,135 +8,135 @@
   const POOL = [
     {
       tag: "bumping",
-      q: "You fixed a crash. No API changes, no new features. You're at 2.3.7. What do you ship?",
+      q: "Your team maintains a widely used CLI library at v2.3.7. A user reports a crash from an unhandled edge case in argument parsing — a one-line fix, no API changes, no new features. Your release manager wants it shipped today. What do you publish?",
       options: [
         { t: "2.3.8", ok: true },
-        { t: "2.4.0" },
-        { t: "3.0.0" },
-        { t: "2.3.7-hotfix.final.FINAL(2)" },
+        { t: "2.4.0 — the fix is user-visible, so it counts as a feature" },
+        { t: "2.3.7-hotfix.1 — a pre-release of the same patch" },
+        { t: "3.0.0 — crash fixes deserve ceremony" },
       ],
-      why: "PATCH is for backward-compatible bug fixes. If the fix doesn't change the contract, the contract doesn't move.",
+      why: "A backward-compatible bug fix is a PATCH. Note the trap in 2.3.7-hotfix.1: pre-release versions have LOWER precedence than the release they annotate, so consumers resolving ^2.3.7 will never see it. The fix ships as 2.3.8 or it does not ship.",
     },
     {
       tag: "bumping",
-      q: "You added a new, fully backward-compatible feature. You're at 1.4.2. What's next?",
+      q: "You have built a fully backward-compatible feature: a new optional export. Existing consumers ignore it; new ones can adopt it. You are at v1.4.2. Marketing wants to announce it with a 2.0.0 \u201Cfor visibility.\u201D What do you ship?",
       options: [
-        { t: "1.5.0", ok: true },
-        { t: "1.4.3" },
-        { t: "2.0.0" },
-        { t: "1.4.2-plus" },
+        { t: "1.5.0 — a MINOR: backward-compatible functionality", ok: true },
+        { t: "1.4.3 — a PATCH: the feature is small" },
+        { t: "2.0.0 — marketing is satisfied" },
+        { t: "1.4.2-feature.1 — a pre-release so nobody is surprised" },
       ],
-      why: "MINOR is for adding functionality in a backward-compatible manner. Existing consumers keep working; new ones get a toy.",
+      why: "MINOR is for adding functionality in a backward-compatible manner. Existing consumers keep working; new ones get a toy. A pre-release tag would also tell resolvers \u201Cdo not auto-install me\u201D — the opposite of the announcement marketing wants.",
     },
     {
       tag: "bumping",
-      q: "You renamed a public function. Identical behavior, new name. You're at 3.1.0. What's next?",
+      q: "You maintain a public API library at v3.1.0. A refactor renames fetchUsers() to getUsers() — identical behavior, same return shape, zero functional change. Half of your consumers call the old name directly. What is the next version?",
       options: [
-        { t: "3.1.1" },
-        { t: "3.2.0" },
+        { t: "3.1.1 — a rename is cosmetic" },
+        { t: "3.2.0 — new names are new functionality" },
         { t: "4.0.0", ok: true },
-        { t: "Nothing — names are social constructs" },
+        { t: "3.1.0+rename.1 — build metadata records the change" },
       ],
-      why: "Renaming breaks every consumer who calls the old name. Behavior-identical is still breaking: semver protects code, not feelings. That's a MAJOR.",
+      why: "Behavior-identical is still breaking: semver protects code, not feelings. The rename breaks every consumer who calls the old name, so it is a MAJOR. Build metadata is ignored in precedence and cannot carry contract information — it is a stamp, not a signal.",
     },
     {
       tag: "meaning",
-      q: "What does shipping 1.0.0 actually mean?",
+      q: "Your startup is about to ship its first public SDK. The CEO asks: \u201CDoes 1.0.0 mean the SDK is bug-free and complete?\u201D What is the best answer?",
       options: [
-        { t: "The code has no bugs" },
-        { t: "The public API is now a contract: future breaking changes require a MAJOR", ok: true },
-        { t: "The documentation is complete" },
-        { t: "You're allowed to start charging money" },
+        { t: "Yes — 1.0.0 is a quality seal" },
+        { t: "No — 1.0.0 means the public API is now a contract: future breaking changes require a MAJOR", ok: true },
+        { t: "Yes — but only for paid tiers" },
+        { t: "No — 1.0.0 means the documentation is finished" },
       ],
-      why: "1.0.0 is a promise about the future, not a report card on the past. After 1.0.0, every break you ship is deliberately announced as a MAJOR.",
+      why: "1.0.0 is a promise about the future, not a report card on the past. After 1.0.0, every break you ship is deliberately announced as a MAJOR. Quality and completeness are unrelated to the number — the number describes the contract.",
     },
     {
       tag: "0.x",
-      q: "What does a 0.y.z version signal?",
+      q: "A vendor ships you a dependency at v0.9.4. Your integration tests pass today. A stakeholder asks whether the platform \u201Csupports\u201D it and whether 0.9.5 will be safe to adopt. What does 0.y.z actually guarantee?",
       options: [
-        { t: "Half as good as 1.y.z" },
-        { t: "Reserved for open-source projects" },
-        { t: "Initial development: everything may change at any time, no compatibility guarantees", ok: true },
-        { t: "A minor version that fits in a tweet" },
+        { t: "Patch-level stability: 0.9.5 will be safe" },
+        { t: "Nothing beyond the current release: 0.y.z signals initial development — everything may change at any time, with no compatibility guarantees", ok: true },
+        { t: "Minor-level stability: 0.10.0 will be safe" },
+        { t: "It is reserved for open source, so commercial guarantees are undefined" },
       ],
-      why: "Per the spec, major version 0 is for initial development. Ship 1.0.0 when the API stabilizes — after that, the world is watching every break.",
+      why: "Per the spec, major version 0 is for initial development. The vendor owes you no compatibility between ANY versions — 0.9.5 may break your build legitimately. If you need guarantees, require 1.0.0+; after that, the world is watching every break.",
     },
     {
       tag: "ranges",
-      q: "In package.json, what does ^1.2.3 allow?",
+      q: "Your package.json pins \u201Cdep\u201D: \u201C^1.2.3\u201D. The vendor publishes 1.9.0, then 2.0.0. Your CI installs fresh and is green. Which versions can the resolver select?",
       options: [
-        { t: "Anything ≥1.2.3, including 2.x" },
-        { t: "≥1.2.3 but <1.3.0" },
-        { t: "≥1.2.3 but <2.0.0", ok: true },
-        { t: "Exactly 1.2.3, forever" },
+        { t: "Only 1.2.3" },
+        { t: "1.2.3 through 1.9.0 — anything ≥1.2.3 and <2.0.0", ok: true },
+        { t: "Everything ≥1.2.3, including 2.0.0" },
+        { t: "2.0.0 — newer is better" },
       ],
-      why: "The caret allows changes that don't modify the left-most non-zero component. For 1.2.3 that's the major: patches and minors fly, majors are banned.",
+      why: "The caret allows changes that do not modify the left-most non-zero component. For 1.2.3 that is the major: patches and minors fly, majors are banned. Reaching 2.0.0 requires a deliberate upgrade — which is the point.",
     },
     {
       tag: "ranges",
-      q: "What does ~1.2.3 allow?",
+      q: "After a bad transitive-dependency incident, a teammate pins \u201Cdep\u201D: \u201C~1.2.3\u201D. The vendor later ships 1.2.4 with a small fix and 1.3.0 with a needed security fix. Which does your resolver accept?",
       options: [
-        { t: "≥1.2.3 but <1.3.0", ok: true },
-        { t: "≥1.2.3 but <2.0.0" },
-        { t: "≥1.2.3 but <1.2.4" },
-        { t: "Anything with a 1 somewhere in it" },
+        { t: "Both 1.2.4 and 1.3.0" },
+        { t: "Only 1.2.4 — ~1.2.3 means ≥1.2.3 and <1.3.0", ok: true },
+        { t: "Only 1.3.0 — security fixes override ranges" },
+        { t: "Neither — tildes freeze versions" },
       ],
-      why: "The tilde is 'roughly this minor': patch-level changes only. Paranoid devs love it; caret enthusiasts find it restricting.",
+      why: "The tilde is \u201Croughly this minor\u201D: patch-level changes only. The 1.3.0 security fix will never arrive automatically — someone must consciously move to the minor. Paranoid devs love tildes; they also love incident reviews that explain why.",
     },
     {
       tag: "precedence",
-      q: "Which has higher precedence: 1.0.0-alpha or 1.0.0?",
+      q: "You are about to ship a breaking 2.0.0. QA wants an early look, so you publish 2.0.0-rc.1 first. A consumer on ^1.0.0 asks whether they might \u201Caccidentally\u201D receive the rc. What is the truth?",
       options: [
-        { t: "1.0.0-alpha — alphas are spiritually greater" },
-        { t: "They're equal" },
-        { t: "1.0.0", ok: true },
-        { t: "Whichever was published first" },
+        { t: "Yes — pre-releases match ranges when the major matches" },
+        { t: "No — 2.0.0-rc.1 has LOWER precedence than 2.0.0, and ^1.0.0 never matches 2.x", ok: true },
+        { t: "Yes — if their lockfile is stale" },
+        { t: "No — rc.1 sorts after 2.0.0" },
       ],
-      why: "Pre-release versions have LOWER precedence than their release: 1.0.0-alpha < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0. A pre-release is an invitation, not an arrival.",
+      why: "Two independent firewalls: pre-release versions have lower precedence than their release (an invitation, not an arrival), and ^1.0.0 excludes 2.x entirely. Consumers receive 2.0.0-rc.1 only by explicit opt-in — an exact pin or a pre-release range.",
     },
     {
       tag: "precedence",
-      q: "1.0.0+build.1 vs 1.0.0+build.2 — which wins on precedence?",
+      q: "Your build pipeline stamps 2.1.0+build.4821 on every artifact for traceability. Your registry reports that 2.1.0+build.4821 and 2.1.0+build.4900 sort as equal. Is this a bug?",
       options: [
-        { t: "1.0.0+build.1" },
-        { t: "1.0.0+build.2" },
-        { t: "Neither — build metadata is ignored in precedence", ok: true },
-        { t: "The one with more plus signs" },
+        { t: "Yes — higher build numbers should sort higher" },
+        { t: "No — build metadata MUST be ignored in precedence; the two are equivalent by spec", ok: true },
+        { t: "Yes — but only when an artifact has more than one plus sign" },
+        { t: "No — but the registry should fall back to alphabetical sorting" },
       ],
-      why: "Build metadata MUST be ignored when comparing precedence. Two versions differing only by build metadata are equivalent. It's the part of semver everyone agrees to ignore, together.",
+      why: "Build metadata MUST be ignored when comparing precedence; versions differing only by build metadata are equivalent. The stamp serves your traceability, not the resolver. It is the part of semver everyone agrees to ignore, together.",
     },
     {
       tag: "breaking",
-      q: "You remove a feature you deprecated two minors ago. What's the bump?",
+      q: "You deprecated legacyExport() in v1.5.0, with a removal warning in the docs and a deprecation notice in the console. It is now v2.14.0 and you are removing it. The release notes draft says \u201Ccleanup.\u201D What is the version?",
       options: [
-        { t: "MINOR — deprecations expire on a schedule" },
-        { t: "PATCH — nobody uses deprecated things", ok: false },
-        { t: "MAJOR", ok: true },
-        { t: "No bump — removal is a feature" },
+        { t: "2.14.1 — a PATCH cleanup" },
+        { t: "2.15.0 — deprecations expire on a schedule, so a MINOR" },
+        { t: "3.0.0 — removing anything part of the public API is breaking, deprecated or not", ok: true },
+        { t: "2.14.0 — you cannot remove something you already deprecated" },
       ],
-      why: "Removing anything part of the public API is breaking, deprecated or not. Deprecation is a MINOR-safe signal; removal belongs in the next MAJOR. That's the whole point of deprecating first.",
+      why: "Deprecation is a MINOR-safe signal; removal belongs in the next MAJOR. That is the whole point of deprecating first: consumers received warnings and a version boundary to plan against. \u201CCleanup\u201D is not a version category.",
     },
     {
       tag: "philosophy",
-      q: "When is semver the LEAST useful tool?",
+      q: "Your org runs three services. A is a public library other teams depend on. B is a CLI people script against. C deploys continuously with no external consumers — its \u201Cclients\u201D are internal services you can update atomically. For which service is a semver contract least meaningful?",
       options: [
-        { t: "A public library other teams depend on" },
-        { t: "A CLI tool people script against" },
-        { t: "A package on npm" },
-        { t: "A continuously deployed internal service with no external consumers", ok: true },
+        { t: "Service A" },
+        { t: "Service B" },
+        { t: "Service C — with continuous deployment and no external consumers, semver is internal discipline, not a contract", ok: true },
+        { t: "All three equally — semver is universal" },
       ],
-      why: "Semver is a contract with consumers of downloadable artifacts. With continuous deployment and no external consumers, it's internal discipline, not a contract. (Public APIs still deserve versioning — the contract just lives elsewhere.)",
+      why: "Semver is a contract with consumers of downloadable artifacts. Service C's consumers deploy alongside it, so the contract lives elsewhere: health checks, feature flags, canaries. Public APIs still deserve versioning — the contract just lives somewhere else.",
     },
     {
       tag: "hygiene",
-      q: "A published 1.2.3 has a critical bug. Which of these is the FORBIDDEN technique?",
+      q: "You published v1.2.3 an hour ago. It corrupts data on one platform. Your registry supports yanking (hidden from default resolution, still downloadable). A colleague says: \u201CJust republish 1.2.3 with the fix — nobody will notice.\u201D What do you do?",
       options: [
-        { t: "Re-publish 1.2.3 with different code under the same tag", ok: true },
-        { t: "Publish 1.2.4 with the fix" },
-        { t: "Deprecate 1.2.3 with a pointer to 1.2.4" },
-        { t: "Note the issue loudly in the README" },
+        { t: "Republish 1.2.3 with different code — the tag is already out there" },
+        { t: "Publish 1.2.4 with the fix, deprecate 1.2.3 with a pointer to 1.2.4, and note it loudly", ok: true },
+        { t: "Republish 1.2.3 with the fix and bump the build metadata" },
+        { t: "Delete the repository and start fresh at 1.0.0" },
       ],
-      why: "Published versions are immutable — a tag is a contract, and contracts don't get retconned. Yank, deprecate, supersede. Never rewrite history; history has consumers.",
+      why: "Published versions are immutable — a tag is a contract, and contracts do not get retconned. Consumers who already installed 1.2.3 keep it forever; a silent republish is a supply-chain attack on your own users. Yank, deprecate, supersede. Never rewrite history; history has consumers.",
     },
     {
       tag: "finality",
@@ -360,7 +360,7 @@
         '<div class="result-screen">' +
         "<h2>NOT PASSED</h2>" +
         '<p class="score-line">' + score + "/" + total + " (" + pct + "%)</p>" +
-        '<p>The passing mark is ' + SVU.PASS_MARK + "/10. The Office of Version Integrity has reviewed your work " +
+        "<p>The passing mark is " + SVU.PASS_MARK + "/10. The Office of Version Integrity has reviewed your work " +
         "and would like you to know it 'has seen worse'. Review the lessons — especially the ones about breaking changes — " +
         "and retake. Questions are reshuffled every attempt; the Office\u2019s opinion is not.</p>" +
         '<div class="cert-actions">' +
