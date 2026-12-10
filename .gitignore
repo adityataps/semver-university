@@ -1,0 +1,13 @@
+# Lecture-video pipeline artifacts (see videos/README.md) —
+# pre-ignoring recordings the Council has not yet approved.
+videos/**/*.mp4
+videos/**/*.mov
+videos/**/*.wav
+videos/**/*.mp3
+videos/manim/
+videos/slides/
+manim/
+media/
+
+# OS noise
+.DS_Store
