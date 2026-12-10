@@ -9,6 +9,20 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
+### Changed
+
+- The question bank has been promoted to scenario caliber. Every question is
+  now a hypothetical workplace situation — release managers, marketing
+  departments, panicky colleagues, stakeholder meetings — of the kind found
+  on professional certification exams. Keyed answers remain straight SemVer
+  2.0.0; the jokes remain in the distractors, per faculty regulations.
+- Explanations deepened: trap options now come with a note explaining why
+  they are traps (the pre-release precedence trap, the build-metadata stamp,
+  the deprecation lifecycle).
+- The header comment no longer claims a 12-question pool. It was never 12.
+
 ## [1.3.1] - 2026-12-10
 
 ### Changed
@@ -119,8 +133,12 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.2.1...HEAD
-[1.2.1]: https://github.com/adityataps/semver-university/releases/tag/v1.2.1
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/adityataps/semver-university/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/adityataps/semver-university/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/adityataps/semver-university/compare/v1.2.2...v1.3.0
+[1.2.2]: https://github.com/adityataps/semver-university/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/adityataps/semver-university/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/adityataps/semver-university/releases/tag/v1.2.0
 [1.1.0]: https://github.com/adityataps/semver-university/releases/tag/v1.1.0
 [1.0.1]: https://github.com/adityataps/semver-university/releases/tag/v1.0.1
