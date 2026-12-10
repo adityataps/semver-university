@@ -3,7 +3,7 @@
    Fake auth via cookies, fake signing via djb2 ("cryptography
    as a joke"), progress via localStorage. No backend was used
    in the making of this university. Please do not ask the
-   Council of Patch Numbers for a SOC 2 report.
+   Office of Version Integrity for a SOC 2 report.
    ============================================================ */
 
 (function () {
@@ -100,7 +100,7 @@
   const LESSON_IDS = ["lesson-1", "lesson-2", "lesson-3", "lesson-4", "lesson-5"];
 
   SVU.LESSON_IDS = LESSON_IDS;
-  SVU.PASS_MARK = 8; // 8 of 10 to pass. The Council is generous, not weak.
+  SVU.PASS_MARK = 8; // 8 of 10 to pass. The Office is generous, not weak.
 
   SVU.progress = function () {
     let p = null;
@@ -133,12 +133,24 @@
   };
 
   SVU.exam = function () {
+    let e = null;
     try {
-      const e = JSON.parse(localStorage.getItem(EKEY));
-      return e && typeof e === "object" ? e : null;
-    } catch (e) {
+      e = JSON.parse(localStorage.getItem(EKEY));
+    } catch (err) {
       return null;
     }
+    // Same doctrine as progress(): storage is a third-party dependency. An
+    // exam record is only a record if its fields are actually records — a
+    // legacy {passed:false} stub once rendered as "undefined/undefined" in
+    // public. Malformed records are rejected here, once, for everyone.
+    if (!e || typeof e !== "object" || Array.isArray(e)) return null;
+    const ok =
+      Number.isFinite(e.score) && Number.isFinite(e.total) &&
+      Number.isFinite(e.pct) && typeof e.passed === "boolean" &&
+      typeof e.certId === "string" && e.certId.length > 0 &&
+      typeof e.rank === "string" && typeof e.rankNote === "string" &&
+      typeof e.issuedAt === "string" && typeof e.issuedVersion === "string";
+    return ok ? e : null;
   };
 
   SVU.saveExam = function (result) {
