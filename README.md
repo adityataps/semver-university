@@ -48,6 +48,7 @@ semver-university/
 ├── quiz.html             # final exam engine
 ├── certificate.html      # certificate preview + PDF download
 ├── 404.html              # version not found
+├── CHANGELOG.md          # the repo's own semver, practiced live
 ├── assets/
 │   ├── css/styles.css    # navy + gold academic theater
 │   └── js/
@@ -72,6 +73,14 @@ python3 -m http.server 8080
 
 GitHub Pages, from `main` branch root — already enabled on this repo. Push to `main` and the site
 redeploys. No build step, no dependencies to install, no Council approval required.
+
+## Releases
+
+The repo practices what its curriculum teaches: every deploy is a tagged
+[semver](https://semver.org) release, documented in [CHANGELOG.md](CHANGELOG.md).
+v1.0.0 shipped with a broken asset path — a real bug, fixed forward in v1.0.1. The
+v1.0.0 tag was never revised; per institutional policy, published versions are
+immutable, and history has consumers.
 
 ## The exam, briefly
 

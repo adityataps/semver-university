@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Per institutional policy: published entries are never revised, only deprecated.
+
+## [Unreleased]
+
+## [1.0.1] - 2026-12-10
+
+### Fixed
+- Lesson pages referenced assets one directory too high (`../assets/` from the site
+  root), 404ing the stylesheet and `app.js` — progress tracking was silently dead.
+  Found by walking the live site in a browser, which is how quality assurance works here.
+- Hardened `SVU.progress()` and `SVU.exam()` against malformed storage values. Your
+  localStorage is a third-party dependency: validate its shape before trusting it.
+
+### Institutional notes
+- The v1.0.0 tag is immutable and remains available for forensic study.
+
+## [1.0.0] - 2026-12-10
+
+### Added
+- Initial release: the whole joke university at once.
+  - Five lessons on semantic versioning (real curriculum, joke garnish).
+  - Final exam: 12-question pool, 10 drawn per attempt, 8 to pass.
+  - PDF certificate via jsPDF — name, score, rank, cert ID, seal, signatures.
+  - Fake enrollment: cookie sessions "signed" with djb2 (a hash from 1978 —
+    appropriate vintage).
+  - Cookie banner with a disabled Reject button, because rejecting cookies would
+    be a breaking change.
+  - Lecture-video storyboards for all five lessons (`videos/storyboards/`).
+
+### Known issues
+- None. (This statement is itself immutable.)
+
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/adityataps/semver-university/releases/tag/v1.0.1
+[1.0.0]: https://github.com/adityataps/semver-university/releases/tag/v1.0.0
