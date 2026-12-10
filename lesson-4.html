@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · When NOT to Use SemVer — SemVer University</title>
+<meta name="description" content="0.x purgatory, continuous delivery, CalVer, and forbidden bump techniques.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="crumbs"><a href="../index.html#curriculum">Curriculum</a> · Lesson 4 of 5 · approx. 8 minutes</p>
+  <h1>When NOT to Use SemVer <span class="muted">(Forbidden Bump Techniques)</span></h1>
+  <p class="lede">Semver is a contract with consumers of downloadable artifacts. Where there are no
+    such consumers — or the contract lives somewhere else — semver is ceremony without a congregation.</p>
+
+  <article>
+    <h2>0.x purgatory</h2>
+    <p>Staying at <code>0.y.z</code> forever is a lifestyle choice, not a versioning strategy. The spec
+      is explicit: 0.x means initial development, everything may change, no guarantees. That's fine for
+      a project finding its shape — but a library that lives at 0.x for years is telling consumers
+      "you may not trust me," and consumers will either pin exact versions (and rot) or leave.
+      Ship 1.0.0 when the API stabilizes. The world is watching from then on; that's the point.</p>
+
+    <h2>Continuous delivery, no external consumers</h2>
+    <p>A SaaS you deploy continuously, used only by your own organization, has no downloadable artifact
+      and no versioned consumers — everyone is always on latest. Semver here becomes <em>internal
+      discipline</em> (a useful habit for thinking about change impact), not a contract. The contract
+      lives in your <strong>API versioning</strong> instead: <code>/v1/</code> vs <code>/v2/</code>
+      endpoints, header-based versions, deprecation windows. Same instincts, different mechanism.</p>
+    <div class="callout">
+      <b>Exam note:</b> this is the "least useful tool" question. Semver protects consumers of
+      artifacts. No artifact, no external consumer → semver is theater. Public APIs still deserve
+      versioning — the contract just lives elsewhere.
+    </div>
+
+    <h2>Monorepo internals</h2>
+    <p>If the only consumer of your package is a teammate two folders over who can fix a break same-day
+      with a codemod, heavy release ceremony is overhead, not safety. Semver is still good
+      <em>documentation</em> of change impact, but the enforcement (ranges, registry, deprecation
+      windows) mostly doesn't apply. Internal packages can be honest about it: date-stamp them, or
+      version them loosely, and lean on CI to catch breaks.</p>
+
+    <h2>When time is the meaningful axis: CalVer</h2>
+    <p>Some software releases on a schedule, not on a change-impact schedule. Operating systems,
+      monthly tooling, data packs: <code>2026.12</code> or <code>24.04</code> tells consumers more than
+      any MAJOR.MINOR.PATCH ever could — "this is the April 2024 release" is a complete contract.
+      That's Calendar Versioning (CalVer), and it's legitimate.</p>
+    <div class="callout warn">
+      <b>One rule:</b> don't mix the two in the same product line. A project that alternates between
+      <code>v3</code> and <code>v2026.12</code> has invented a dialect nobody parses — including the
+      package managers. Pick a scheme, or split the artifacts.
+    </div>
+
+    <h2>What semver cannot save you from</h2>
+    <ul>
+      <li><strong>Supply-chain events.</strong> The <code>event-stream</code> incident (2018): a
+        maintainer handed over a widely-depended package, and a malicious patch shipped inside a
+        legitimate MINOR bump. Semver said "safe to upgrade." Semver was lied to. Ranges and
+        lockfiles are risk controls, not trust guarantees.</li>
+      <li><strong>Data and format breaks.</strong> The API didn't change; the database schema did.
+        Migrations are breaking changes too — version your schemas with the same intent.</li>
+      <li><strong>Deprecations nobody reads.</strong> A deprecation notice is a contract clause, not
+        a suggestion. See Lesson 5.</li>
+    </ul>
+
+    <h2>The forbidden techniques, catalogued</h2>
+    <ul>
+      <li><b>Stealth major:</b> shipping a breaking change inside a MINOR and hoping nobody diffs the behavior.</li>
+      <li><b>Fun majors:</b> bumping MAJOR "for the aesthetic." The number means something; don't decorate with it.</li>
+      <li><b>0.0.0 everything:</b> resetting to zero to avoid committing to a contract. Consumers noticed.</li>
+      <li><b>Version gardening:</b> bumping numbers with no changelog entry. A version without a story is just noise.</li>
+      <li><b>History rewriting:</b> re-publishing a tag. See Lesson 5 — this one's a hanging offense.</li>
+    </ul>
+    <div class="callout fun">
+      <b>Council motto:</b> semver is a contract, not a self-esteem exercise.
+    </div>
+  </article>
+
+  <div class="video-slot">
+    🎬 <b>Lecture video (in storyboard):</b> "Forbidden Bump Techniques" — a museum exhibit tour of
+    every way to misuse a version number. See <code>videos/storyboards/lesson-4.md</code>.
+  </div>
+
+  <div class="takeaway">
+    <h3>🎓 Key takeaways</h3>
+    <ul>
+      <li>Semver is a contract with consumers of artifacts; no artifact/consumer → use API versioning or CalVer instead.</li>
+      <li>0.x forever is a trust problem, not a versioning strategy. Ship 1.0.0 when stable.</li>
+      <li>Don't mix CalVer and SemVer in one product line — pick a dialect.</li>
+      <li>Semver can be lied to (event-stream). Lockfiles and ranges manage risk; they don't guarantee trust.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a class="btn" href="lesson-3.html">← Lesson 3</a>
+    <a class="btn btn-gold" href="lesson-5.html">Next: Release Hygiene →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
