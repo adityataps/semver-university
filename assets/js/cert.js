@@ -127,16 +127,21 @@
       doc.setFontSize(size);
       doc.setTextColor(color[0], color[1], color[2]);
       if (charSpace) doc.setCharSpace(charSpace);
-      doc.text(text, CX, y, { align: "center" });
+      // jsPDF centers on glyph widths that ignore charSpace, but the renderer
+      // applies the spacing between glyphs — ink lands cs*(len-1) right of the
+      // anchor. Pre-shift left so the ink is actually centered.
+      const shift = charSpace ? (charSpace * (text.length - 1)) / 2 : 0;
+      doc.text(text, CX - shift, y, { align: "center" });
       if (charSpace) doc.setCharSpace(0);
     }
 
-    function centeredAt(text, x, y, font, size, color, charSpace, align) {
+    function centeredAt(text, x, y, font, size, color, charSpace) {
       doc.setFont(font[0], font[1]);
       doc.setFontSize(size);
       doc.setTextColor(color[0], color[1], color[2]);
       if (charSpace) doc.setCharSpace(charSpace);
-      doc.text(text, x, y, { align: align || "center" });
+      const shift = charSpace ? (charSpace * (text.length - 1)) / 2 : 0;
+      doc.text(text, x - shift, y, { align: "center" });
       if (charSpace) doc.setCharSpace(0);
     }
 
@@ -215,7 +220,7 @@
     doc.setLineWidth(0.5);
     doc.line(CX - 290, 302, CX + 290, 302);
     doc.line(CX - 290, 348, CX + 290, 348);
-    const cols = [160, 320, 480, 640];
+    const cols = [156, 316, 476, 636]; // symmetric about CX=396
     const labels = ["CREDENTIAL ID", "FINAL SCORE", "ACHIEVEMENT", "ISSUED"];
     const values = [exam.certId, exam.score + "/" + exam.total + " (" + exam.pct + "%)", exam.rank, exam.issuedVersion];
     cols.forEach(function (x, i) {
@@ -231,7 +236,7 @@
       doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
       doc.setLineWidth(0.8);
       doc.circle(cx, cy, 37);
-      centeredAt("SEAL OF ISSUE", cx, cy - 14, ["helvetica", "bold"], 6, GRAY, 1);
+      centeredAt("SEAL OF ISSUE", cx, cy - 14, ["helvetica", "bold"], 5.5, GRAY, 0.5);
       doc.setFont("times", "bold");
       doc.setFontSize(16);
       doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
