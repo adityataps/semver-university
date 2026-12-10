@@ -9,6 +9,16 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-10
+
+### Added
+
+- New exam question, tag `finality`: the verdict on shipping `4.0.0-final_final`.
+  The underscore is invalid per the spec's identifier grammar; the doubled
+  "final" is invalid per the spec's spirit. The question bank is now 13
+  (the exam still draws 10). Per the institution's own mnemonic: MINOR — it
+  was always a feature.
+
 ## [1.2.2] - 2026-12-10
 
 ### Fixed
