@@ -9,6 +9,24 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-10
+
+### Fixed
+
+- Letter-spaced text in the certificate PDF was rendering off-center: jsPDF
+  computes `align: "center"` from glyph widths that ignore `charSpace`, then
+  the renderer applies the spacing anyway, pushing tracked lines right by up
+  to ~36pt. Centering now pre-compensates for tracking.
+- Detail-block columns sat 4pt right of page center; now symmetric.
+- "SEAL OF ISSUE" crowded the inner seal ring; reduced to fit.
+
+### Added
+
+- Signatures now have ink: two stylized signature squiggles (vector bezier
+  curves) above the signature lines, in both the PDF and the HTML preview,
+  generated from a single geometry source so they cannot drift apart. The
+  fine print notes the marks are decorative, non-unique, and witness nothing.
+
 ## [1.4.1] - 2026-12-10
 
 ### Security
@@ -158,7 +176,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/adityataps/semver-university/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/adityataps/semver-university/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/adityataps/semver-university/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/adityataps/semver-university/compare/v1.3.0...v1.3.1
