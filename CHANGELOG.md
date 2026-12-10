@@ -9,6 +9,26 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-10
+
+### Fixed
+
+- Exam records in localStorage are now validated field-by-field before use.
+  A malformed legacy record (e.g. `{passed: false}` with no score) once
+  rendered as "previous attempt: undefined/undefined" in public. Malformed
+  records are now rejected at the data layer and treated as no attempt —
+  the university self-heals on the next visit.
+
+### Changed
+
+- **The Council is deprecated.** The Office of Version Integrity assumes all
+  governance functions previously performed by the Council of Patch Numbers.
+  Per institutional policy, the Council is never revised, only deprecated;
+  all references forward to the Office automatically. The accreditation joke
+  has been migrated to the Accrediting Bureau of Accreditors. Certificate
+  signatures now read Registrar (Office of Version Integrity) and Chair
+  (Board of Examiners).
+
 ## [1.2.1] - 2026-12-10
 
 ### Changed
