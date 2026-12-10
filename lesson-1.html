@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Why Version Numbers Exist — SemVer University</title>
+<meta name="description" content="Dependency hell, left-pad, and why a version number is a promise rather than bookkeeping.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="crumbs"><a href="../index.html#curriculum">Curriculum</a> · Lesson 1 of 5 · approx. 6 minutes</p>
+  <h1>Why Version Numbers Exist <span class="muted">(and Why Yours Are a Lie)</span></h1>
+  <p class="lede">A version number is not bookkeeping. It is a promise about the future —
+    and like all promises, it can be kept, broken, or broken in creatively ways.</p>
+
+  <article>
+    <h2>The problem: dependency hell</h2>
+    <p>Modern software is assembled, not written. Your application is a pyramid of other people's
+      packages, which are pyramids of other people's packages. At some point, two packages in your
+      tree need <em>different, incompatible</em> versions of the same library. One needs
+      <code>libfoo</code> that returns a string; the other needs the one that returns an object.
+      Someone has to win, and without a shared language for "what changed," the winner is decided
+      by whoever gets their install order in first.</p>
+    <p>This is dependency hell: not a bug, but a <strong>communication failure</strong>. The libraries
+      changed. The consumers didn't know. Nobody agreed on what the numbers meant.</p>
+
+    <h2>A cautionary tale: left-pad</h2>
+    <p>In 2016, a developer deleted <code>left-pad</code> from npm — an eleven-line package that padded
+      strings with spaces — during a naming dispute with the registry. Left-pad was a transitive
+      dependency of an estimated <strong>~1.5 billion weekly downloads</strong>. Builds around the world
+      broke overnight: babel couldn't build, projects couldn't install, and an entire ecosystem learned
+      that <em>"it works on my machine" does not scale to "it works on anyone's machine."</em></p>
+    <div class="callout fun">
+      <b>Moral (unofficial):</b> if your build depends on a package whose existence depends on one
+      person's goodwill, you don't have a dependency tree. You have a support group.
+    </div>
+
+    <h2>SemVer as a contract</h2>
+    <p>Semantic Versioning — <code>MAJOR.MINOR.PATCH</code> — is an agreement, published as a spec at
+      <a href="https://semver.org">semver.org</a>, about what a version number <em>means</em>:</p>
+    <ul>
+      <li><strong>PATCH</strong> — "I fixed something. Nothing you wrote will break."</li>
+      <li><strong>MINOR</strong> — "I added something. Nothing you wrote will break."</li>
+      <li><strong>MAJOR</strong> — "I changed something. Things you wrote <em>will</em> break, deliberately,
+        with notice."</li>
+    </ul>
+    <p>The MAJOR is the radical one. It is the only part of semver that admits failure: a promise that
+      the next version will require work from you. Paradoxically, that honesty is what makes the whole
+      system trustworthy. A project that never ships a MAJOR is either very young or lying.</p>
+
+    <h2>Why automation depends on it</h2>
+    <p>Version numbers only matter if something <em>reads</em> them. Package managers, Dependabot,
+      Renovate, and lockfile resolvers parse version strings and apply rules like
+      "upgrade within the same major." That entire automation layer exists because versions carry
+      <strong>semantics</strong>. Without semver, every upgrade is a manual act of faith — which is how
+      you get projects pinned to 2014 dependencies with CVEs in the description.</p>
+    <pre><code>// A version string is a machine-readable promise:
+"dependencies": {
+  "left-pad": "^1.3.0"   // "any 1.x that keeps my code working, please"
+}</code></pre>
+
+    <div class="callout">
+      <b>Key idea:</b> a version number without semantics is just a number with ambition.
+    </div>
+  </article>
+
+  <div class="video-slot">
+    🎬 <b>Lecture video (in storyboard):</b> "The Day the Padding Stopped" — a 90-second narrated
+    retelling of left-pad, scene by scene. See <code>videos/storyboards/lesson-1.md</code>.
+  </div>
+
+  <div class="takeaway">
+    <h3>🎓 Key takeaways</h3>
+    <ul>
+      <li>Version numbers exist to communicate <em>the impact of change</em>, not to count releases.</li>
+      <li>Dependency hell is a communication failure; semver is the shared language that prevents it.</li>
+      <li>The MAJOR version is semver's honesty clause: breaking changes announced, not ambushed.</li>
+      <li>Every dependency automation tool you've ever used is parsing these numbers right now.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a class="btn" href="../index.html#curriculum">← Curriculum</a>
+    <a class="btn btn-gold" href="lesson-2.html">Next: MAJOR.MINOR.PATCH →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
