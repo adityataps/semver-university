@@ -251,10 +251,19 @@
   /* data-URI variant (used for previews/tests; same builder) */
   function buildPdfDataUri(exam) {
     const { jsPDF } = window.jspdf;
-    const savedSave = jsPDF.prototype.save;
+    // jsPDF copies API methods onto instances at construction time, so patching
+    // only jsPDF.prototype.save is invisible to the doc. Patch the API namespace
+    // AND the prototype — whichever one the instance actually inherits from.
+    const spy = function () { captured = this.output("datauristring"); };
     let captured = null;
-    jsPDF.prototype.save = function () { captured = this.output("datauristring"); };
-    try { buildPdf(exam); } finally { jsPDF.prototype.save = savedSave; }
+    const savedApi = jsPDF.API ? jsPDF.API.save : undefined;
+    const savedProto = jsPDF.prototype.save;
+    if (jsPDF.API) jsPDF.API.save = spy;
+    if (jsPDF.prototype) jsPDF.prototype.save = spy;
+    try { buildPdf(exam); } finally {
+      if (jsPDF.API && savedApi !== undefined) jsPDF.API.save = savedApi;
+      if (jsPDF.prototype) jsPDF.prototype.save = savedProto;
+    }
     return captured;
   }
   window.SVUCert = { buildPdfDataUri: buildPdfDataUri };
