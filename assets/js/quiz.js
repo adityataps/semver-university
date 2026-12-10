@@ -141,9 +141,9 @@
   ];
 
   const RANKS = [
-    { min: 100, title: "Certified Bump Wizard", note: "The Council is slightly impressed." },
-    { min: 90, title: "Senior Patch Magus", note: "Respected by changelogs everywhere." },
-    { min: 80, title: "Competent Minor Overlord", note: "Certified. Slightly. Officially." },
+    { min: 100, title: "Exemplary Alignment", note: "The Council has no notes. This is considered unsettling." },
+    { min: 90, title: "Substantial Alignment", note: "Minor deviations noted and filed under \u201Cadequate.\u201D" },
+    { min: 80, title: "Adequate Alignment", note: "Sufficient. The Council uses \u201Csufficient\u201D as a compliment." },
   ];
 
   function rankFor(pct) {
@@ -199,7 +199,7 @@
       el("#lockLessons").querySelector("p").innerHTML =
         "You have completed <b>" + done + "/5</b> lessons. The Council does not recommend " +
         "skipping the curriculum, but the Council also does not have the authority to stop you. " +
-        '<a href="#" id="braveryLink">Proceed anyway (bravery mode)</a>.';
+        '<a href="#" id="braveryLink">Proceed anyway (against advice)</a>.';
       el("#braveryLink").onclick = function (e) {
         e.preventDefault();
         el("#lockLessons").style.display = "none";
@@ -228,7 +228,7 @@
     }
     el("#startBtn").onclick = startExam;
     el("#attemptsNote").textContent =
-      SVU.attempts() > 0 ? "Attempt #" + (SVU.attempts() + 1) + " recorded. The Council believes in you, allegedly." : "";
+      SVU.attempts() > 0 ? "Attempt #" + (SVU.attempts() + 1) + " recorded. The Council\u2019s confidence in you has been documented. It is low, but documented." : "";
   }
 
   function startExam() {
@@ -330,7 +330,6 @@
       });
       panel.innerHTML =
         '<div class="result-screen">' +
-        '<div class="big-emoji">🎓</div>' +
         "<h2>PASSED — you are now approximately certified</h2>" +
         '<p class="score-line">' + score + "/" + total + " (" + pct + "%)</p>" +
         '<p class="rank-line">Rank achieved: ' + SVU.escapeHtml(rank.title) + " — " + SVU.escapeHtml(rank.note) + "</p>" +
@@ -348,12 +347,11 @@
     } else {
       panel.innerHTML =
         '<div class="result-screen">' +
-        '<div class="big-emoji">📉</div>' +
         "<h2>NOT PASSED</h2>" +
         '<p class="score-line">' + score + "/" + total + " (" + pct + "%)</p>" +
         '<p>The passing mark is ' + SVU.PASS_MARK + "/10. The Council of Patch Numbers has reviewed your work " +
         "and would like you to know it 'has seen worse'. Review the lessons — especially the ones about breaking changes — " +
-        "and retake. Questions are reshuffled every attempt; so is your dignity, slightly.</p>" +
+        "and retake. Questions are reshuffled every attempt; the Council\u2019s opinion is not.</p>" +
         '<div class="cert-actions">' +
         '<button class="btn btn-gold" id="retakeBtn">Retake the Exam</button>' +
         '<a class="btn" href="index.html#curriculum">Back to Lessons</a>' +
