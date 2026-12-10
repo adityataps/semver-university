@@ -147,7 +147,10 @@
   };
 
   SVU.attempts = function () {
-    return parseInt(localStorage.getItem(AKEY) || "0", 10);
+    const n = parseInt(localStorage.getItem(AKEY) || "0", 10);
+    // Same doctrine as progress(): storage is a third-party dependency.
+    // A garbage or "NaN" value must not poison the attempt counter forever.
+    return Number.isFinite(n) && n > 0 ? n : 0;
   };
 
   SVU.bumpAttempts = function () {
