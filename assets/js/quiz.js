@@ -138,6 +138,17 @@
       ],
       why: "Published versions are immutable — a tag is a contract, and contracts don't get retconned. Yank, deprecate, supersede. Never rewrite history; history has consumers.",
     },
+    {
+      tag: "finality",
+      q: "A teammate proposes shipping 4.0.0-final_final to signal that this release is, finally, final. What's the verdict?",
+      options: [
+        { t: "Ship it — a doubled suffix is double the assurance" },
+        { t: "A strict parser rejects it: pre-release identifiers are alphanumerics and hyphens only. Underscores are not allowed.", ok: true },
+        { t: "Ship 4.0.0-final_final.2 instead — the .2 makes it even more final" },
+        { t: "Reject it on principle; the word \u201Cfinal\u201D should never appear in a version" },
+      ],
+      why: "The spec allows only [0-9A-Za-z-] in pre-release identifiers — no underscores. The deeper violation is philosophical: if you feel the need to say \u201Cfinal\u201D twice, that is a process problem, not a versioning problem. Versions describe the contract, not the feelings.",
+    },
   ];
 
   const RANKS = [
