@@ -16,7 +16,7 @@
       '<div class="cert-sheet" id="certSheet">' +
       '<div class="uni">SEMVER UNIVERSITY</div>' +
       '<div class="uni-sub">Office of Version Integrity · Founded in version 1.0.0</div>' +
-      '<div class="cert-title">Certificate of Semantic Versioning Mastery</div>' +
+      '<div class="cert-title">Principal SemVer Practitioner</div>' +
       '<p class="certify">This certifies that</p>' +
       '<div class="cert-name">' + SVU.escapeHtml(exam.name) + "</div>" +
       '<p class="cert-body">has completed the full curriculum of <b>Semantic Versioning: From Zero ' +
@@ -102,7 +102,7 @@
     const INK = [32, 36, 47];
 
     doc.setProperties({
-      title: "SemVer University — Certificate of Semantic Versioning Mastery",
+      title: "SemVer University — Principal SemVer Practitioner",
       author: "SemVer University (nonexistent)",
       subject: "Certificate " + exam.certId,
       keywords: "semver, semantic versioning, certificate, joke, " + exam.certId,
@@ -158,7 +158,7 @@
     centered("SEMVER UNIVERSITY", 92, ["times", "bold"], 30, NAVY, 3);
     centered("Office of Version Integrity · Founded in version 1.0.0 · Accreditation: none", 112, ["times", "italic"], 10.5, GRAY, 0);
 
-    centered("CERTIFICATE OF SEMANTIC VERSIONING MASTERY", 150, ["times", "bold"], 15.5, NAVY, 1.5);
+    centered("PRINCIPAL SEMVER PRACTITIONER", 150, ["times", "bold"], 15.5, NAVY, 1.5);
     doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
     doc.setLineWidth(1);
     doc.line(CX - 130, 162, CX + 130, 162);
