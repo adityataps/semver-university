@@ -9,6 +9,31 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-10
+
+### Security
+
+- Content-Security-Policy (via `<meta>`, since GitHub Pages cannot send
+  headers) on every page: scripts restricted to first party plus the pinned
+  jsPDF CDN; no inline scripts or handlers exist, so none are permitted.
+- Subresource Integrity hash and `crossorigin="anonymous"` on the jsPDF CDN
+  script. The certificate finally has a supply chain, allegedly.
+- Session cookie now carries the `Secure` flag. The site was already
+  HTTPS-only; the cookie now admits it.
+- Dependabot alerts enabled on the repository.
+- `SECURITY.md` added: the Office's disclosure policy (no bounty, no SLA,
+  no CVE — the credential verifies against nothing, including this policy).
+
+### Changed
+
+- A security review of the repository and the webapp was conducted. Findings:
+  the mock session signing is djb2 with a public secret — security theater,
+  openly labeled as such, protecting a backend that does not exist. All
+  user-controlled rendering goes through `escapeHtml`; stored records are
+  validated field-by-field. No secrets in the tree or history beyond the
+  above theater. The Office considers the matter closed, and the matter
+  was never open.
+
 ## [1.4.0] - 2026-12-10
 
 ### Changed
@@ -133,7 +158,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/adityataps/semver-university/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/adityataps/semver-university/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/adityataps/semver-university/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/adityataps/semver-university/compare/v1.2.2...v1.3.0
