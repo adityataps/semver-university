@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemVer University — the joke certification for semantic versioning</title>
+<meta name="description" content="A completely fake university offering a completely real course on semantic versioning. Five lessons, one exam, one immutable PDF certificate.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="seal-big">SVU</div>
+    <h1>SemVer University</h1>
+    <p class="tagline">Master the three numbers that keep global software from imploding.</p>
+    <p class="sub">A completely fake university offering a completely real course on the only
+      versioning scheme worth arguing about. Five lessons. One exam. One immutable certificate.</p>
+    <div class="hero-cta">
+      <button class="btn btn-gold btn-big" data-enroll>Enroll — free, forever</button>
+      <a class="btn btn-big" href="quiz.html" style="background:transparent;color:#f5f2e8;border-color:#f5f2e8">Skip to the Exam (brave)</a>
+    </div>
+    <p class="footnote">*Enrollment creates a cookie, not a record. Your transcript is localStorage. The Council of Patch Numbers apologizes for nothing.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat-card"><div class="num">1,247*</div><div class="lbl">Graduates (*this number is a constant)</div></div>
+    <div class="stat-card"><div class="num">0 / 10</div><div class="lbl">Accreditations held</div></div>
+    <div class="stat-card"><div class="num">0</div><div class="lbl">Breaking changes shipped (we practice what we preach)</div></div>
+    <div class="stat-card"><div class="num">1.21 JW</div><div class="lbl">Average bump velocity</div></div>
+  </div>
+</div>
+
+<section class="section" id="curriculum">
+  <div class="wrap">
+    <h2 class="section-title">The Curriculum</h2>
+    <p class="section-sub">Semantic Versioning, per <a href="https://semver.org">semver.org</a> v2.0.0 — with theater added gratuitously.</p>
+
+    <div class="progress-row">
+      <span class="progress-label">Your progress: <span data-lessons-done>0/5</span></span>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+    <div class="card-grid">
+      <a class="lesson-card" href="lesson-1.html">
+        <span class="status" data-lesson-status="lesson-1">Not started</span>
+        <div class="num">Lesson 1</div>
+        <h3>Why Version Numbers Exist</h3>
+        <p>Dependency hell, left-pad, and why a version number is a promise rather than bookkeeping.</p>
+      </a>
+      <a class="lesson-card" href="lesson-2.html">
+        <span class="status" data-lesson-status="lesson-2">Not started</span>
+        <div class="num">Lesson 2</div>
+        <h3>MAJOR.MINOR.PATCH</h3>
+        <p>The three numbers, what each one commits to, and the subtle art of the behavior change.</p>
+      </a>
+      <a class="lesson-card" href="lesson-3.html">
+        <span class="status" data-lesson-status="lesson-3">Not started</span>
+        <div class="num">Lesson 3</div>
+        <h3>Pre-releases, Metadata &amp; Ranges</h3>
+        <p>Alpha/beta/rc precedence, build metadata, and the caret-vs-tilde wars.</p>
+      </a>
+      <a class="lesson-card" href="lesson-4.html">
+        <span class="status" data-lesson-status="lesson-4">Not started</span>
+        <div class="num">Lesson 4</div>
+        <h3>When NOT to Use SemVer</h3>
+        <p>0.x purgatory, continuous delivery, CalVer, and forbidden bump techniques.</p>
+      </a>
+      <a class="lesson-card" href="lesson-5.html">
+        <span class="status" data-lesson-status="lesson-5">Not started</span>
+        <div class="num">Lesson 5</div>
+        <h3>Release Hygiene</h3>
+        <p>Immutable tags, changelogs, deprecation etiquette, and the fine art of the yank.</p>
+      </a>
+      <a class="lesson-card exam-card" href="quiz.html">
+        <span class="status" data-exam-status>Not attempted</span>
+        <div class="num">Final Exam</div>
+        <h3>🎓 The Examination</h3>
+        <p>10 questions drawn from a pool of 12. Score 8+ to unlock your (immutable) PDF certificate.</p>
+      </a>
+    </div>
+
+    <div class="video-slot">
+      🎬 <b>Lecture videos in production.</b> Each lesson is storyboarded scene-by-scene and will ship
+      as a narrated MP4 (Manim for the number-line scenes). Storyboards live in
+      <code>videos/</code> in the <a href="https://github.com/adityataps/semver-university">repo</a>.
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="section-title">The Wall of Certificates</h2>
+    <p class="section-sub">Hear from graduates who may or may not exist.</p>
+    <div class="quote-grid">
+      <div class="quote-card">"I came for the certificate and stayed because I accidentally bumped a major
+        in production. Ten out of ten, would break again."
+        <span class="who">— Priya R., Patch Level 9</span></div>
+      <div class="quote-card">"The Council of Patch Numbers personally reviewed my changelog. It wept."
+        <span class="who">— Dev O., Senior Patch Magus</span></div>
+      <div class="quote-card">"Zero breaking changes during my entire enrollment. The school practices
+        what it preaches."
+        <span class="who">— Anonymous, from the 0.x era</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:760px">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <dl class="faq">
+      <dt>Is this university real?</dt>
+      <dd>No. Is the semantic versioning content real? Also yes — the curriculum follows
+        <a href="https://semver.org">semver.org</a> v2.0.0. We just added theater.</dd>
+      <dt>Will employers care about my certificate?</dt>
+      <dd>No. But your CI will care about semver, and your CI has seen things.</dd>
+      <dt>Can I put this on my résumé?</dt>
+      <dd>Legally, sure — it's a joke, not a fraud… although the line blurs if you explain it poorly.
+        See Lesson 5 (etiquette).</dd>
+      <dt>Why are there cookies?</dt>
+      <dd>To remember your progress, to honor your achievements, and because a site without a cookie
+        banner is a site without commitment. The Reject button is disabled: rejecting cookies would be
+        a <i>breaking change</i>.</dd>
+      <dt>Is my login secure?</dt>
+      <dd>Your session is signed with djb2, a hash function from 1978. For a course about versioning,
+        we think that's appropriate vintage.</dd>
+    </dl>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.
+      Cookies used: progress, honor, and one strictly essential cookie of compliance.</p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

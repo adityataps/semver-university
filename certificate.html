@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Certificate — SemVer University</title>
+<meta name="description" content="The SemVer University certificate: immutable, unaccredited, and downloadable as a PDF.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="center" style="margin-top:32px;margin-bottom:4px">Your Certificate</h1>
+  <p class="center muted" style="margin-top:0">Issued immutably. Deprecated only in theory.</p>
+  <div id="certArea"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.
+      PDFs are generated client-side with jsPDF; no certificate data ever leaves your browser, which is
+      the only privacy story this site can honestly tell.</p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="assets/js/cert.js" defer></script>
+</body>
+</html>

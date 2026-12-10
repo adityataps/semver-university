@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Examination — SemVer University</title>
+<meta name="description" content="Ten questions drawn from a pool of twelve. Score 8 or better to unlock your immutable PDF certificate.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">SVU</span>
+      <span class="brand-name">SemVer University<small>Office of Version Integrity</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <span class="nav-drop-btn" tabindex="0">Lessons ▾</span>
+        <div class="nav-drop-menu">
+          <a href="lesson-1.html">1 · Why Version Numbers Exist</a>
+          <a href="lesson-2.html">2 · MAJOR.MINOR.PATCH</a>
+          <a href="lesson-3.html">3 · Pre-releases, Metadata &amp; Ranges</a>
+          <a href="lesson-4.html">4 · When NOT to Use SemVer</a>
+          <a href="lesson-5.html">5 · Release Hygiene</a>
+          <a href="quiz.html">🎓 Final Exam</a>
+        </div>
+      </div>
+      <a href="quiz.html">Exam</a>
+      <a href="certificate.html">Certificate</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Gate 1: not enrolled -->
+  <div id="lockEnroll" class="lock-panel" style="display:none">
+    <div class="lock-emoji">🔐</div>
+    <h2>Enrollment required</h2>
+    <p>The Final Examination requires a name on file — it will appear on your certificate,
+      <em>immutably</em>, per institutional policy (Lesson 5). Enroll first; the exam awaits.</p>
+    <button class="btn btn-gold" data-enroll>Enroll Now</button>
+  </div>
+
+  <!-- Gate 2: lessons incomplete (copy filled by quiz.js) -->
+  <div id="lockLessons" class="lock-panel" style="display:none">
+    <div class="lock-emoji">📚</div>
+    <h2>Curriculum incomplete</h2>
+    <p><!-- filled by quiz.js --></p>
+  </div>
+
+  <!-- Start panel -->
+  <div id="examStart" class="quiz-shell" style="display:none">
+    <h1 class="serif" style="margin-top:0">Final Examination</h1>
+    <p id="startBlurb" class="muted">Ten questions will be drawn at random from a pool of twelve.
+      Score <b>8/10 or better</b> to pass. Questions are reshuffled every attempt; so is your dignity,
+      slightly.</p>
+    <ul class="muted" style="font-size:0.9rem">
+      <li>One attempt at a time. No going back — like a published version tag.</li>
+      <li>Every answer comes with an explanation. The Council teaches while it judges.</li>
+      <li>Passing unlocks a PDF certificate with a rank, a seal, and zero verification infrastructure.</li>
+    </ul>
+    <div class="quiz-actions" style="justify-content:center;margin-top:24px">
+      <button id="startBtn" class="btn btn-gold btn-big">Begin the Exam</button>
+    </div>
+    <p id="attemptsNote" class="muted small center" style="margin-top:14px"></p>
+  </div>
+
+  <!-- Question panel -->
+  <div id="quizPanel" class="quiz-shell" style="display:none">
+    <div class="quiz-meta">
+      <span id="quizProgress">Question 1 of 10</span>
+      <span class="tag-chip" id="quizTag">bumping</span>
+    </div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div id="quizOptions"></div>
+    <div class="quiz-explain" id="quizExplain"></div>
+    <div class="quiz-actions">
+      <button class="btn btn-gold" id="quizNext" style="display:none">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- Result panel (filled by quiz.js) -->
+  <div id="resultPanel" style="display:none"></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>SemVer University</b> — a joke certification with a real curriculum. The humor is ours;
+      the semantics belong to <a href="https://semver.org">semver.org</a> v2.0.0.</p>
+    <p class="fineprint">This site is versioned 1.0.0 and, per its own curriculum, will never be revised —
+      only deprecated. No accreditation exists, is implied, or is wanted by the Council of Patch Numbers.</p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>
