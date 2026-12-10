@@ -18,7 +18,10 @@
     d.setTime(d.getTime() + days * 864e5);
     document.cookie =
       name + "=" + encodeURIComponent(value) +
-      ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+      ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax;Secure";
+    // Secure: the site is HTTPS-only (Pages enforces it), so the cookie
+    // should admit it. HttpOnly is impossible by design — this is a mock
+    // session read by JavaScript. See SECURITY.md.
   };
 
   SVU.getCookie = function (name) {
