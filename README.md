@@ -42,7 +42,7 @@ semver-university/
 ├── index.html            # landing: hero, stats, curriculum, testimonials, FAQ
 ├── lesson-1.html         # why version numbers exist (dependency hell, left-pad)
 ├── lesson-2.html         # MAJOR.MINOR.PATCH, public API, behavior changes, 0.x
-├── lesson-3.html         # pre-releases, build metadata, ^ vs ~ ranges
+├── lesson-3.html         # Advanced Concepts: pre-releases, build metadata, ^ vs ~ ranges
 ├── lesson-4.html         # when NOT to use semver (CD, CalVer, forbidden techniques)
 ├── lesson-5.html         # release hygiene: immutable tags, changelogs, deprecation
 ├── quiz.html             # final exam engine
