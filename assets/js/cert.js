@@ -1,12 +1,21 @@
 /* ============================================================
    SemVer University — Office of Certificates & Seals.
    Renders the certificate preview and builds the downloadable
-   PDF with jsPDF. The certificate is immutable: once issued,
-   it is never revised, only deprecated. (See Lesson 5.)
+   PDF with jsPDF.
+
+   Presentation note (v1.2.0): the certificate is modeled on
+   professional credential issuers — quiet paper, restrained
+   type, a details block, two signatures, and a seal. The humor
+   is quarantined in the fine print, where it can do no harm.
+   The certificate is immutable: once issued, it is never
+   revised, only deprecated. (See Lesson 5.)
    ============================================================ */
 
 (function () {
   function el(sel) { return document.querySelector(sel); }
+
+  var COURSE = "Semantic Versioning: From Zero to Breaking Change";
+  var CREDENTIAL = "Principal SemVer Practitioner";
 
   /* ---------------- preview ---------------- */
 
@@ -15,31 +24,35 @@
     host.innerHTML =
       '<div class="cert-sheet" id="certSheet">' +
       '<div class="uni">SEMVER UNIVERSITY</div>' +
-      '<div class="uni-sub">Office of Version Integrity · Founded in version 1.0.0</div>' +
-      '<div class="cert-title">Principal SemVer Practitioner</div>' +
-      '<p class="certify">This certifies that</p>' +
+      '<div class="uni-sub">Office of Version Integrity</div>' +
+      '<div class="rule"></div>' +
+      '<div class="credential">' + CREDENTIAL + "</div>" +
+      '<div class="credential-sub">Professional Certification</div>' +
+      '<p class="certify">This is to certify that</p>' +
       '<div class="cert-name">' + SVU.escapeHtml(exam.name) + "</div>" +
-      '<p class="cert-body">has completed the full curriculum of <b>Semantic Versioning: From Zero ' +
-      "to Breaking Change</b> (five lessons and one examination of questionable reliability) and passed " +
-      "the Final Examination with a score of</p>" +
-      '<div class="cert-score">' + exam.score + "/" + exam.total + " (" + exam.pct + "%)</div>" +
-      '<div class="cert-rank">Rank Achieved: ' + SVU.escapeHtml(exam.rank) + "</div>" +
-      '<div class="cert-meta">Certificate ID: ' + exam.certId +
-      " · Issued: " + exam.issuedVersion +
-      " · Attempt #" + exam.attempts + "</div>" +
-      '<div class="cert-seal"><span class="s1">APPROVED</span><span class="s2">SVU</span><span class="s3">EST. 1.0.0</span></div>' +
-      '<div class="cert-sigs">' +
-      '<div class="sig">Dean of Minor Bumps</div>' +
-      '<div class="sig">President of Major Breaks</div>' +
+      '<p class="cert-body">has satisfied the requirements for the credential of <b>' + CREDENTIAL +
+      "</b>, awarded upon successful completion of <i>" + COURSE + "</i> and the associated Final Examination.</p>" +
+      '<div class="cert-details">' +
+      '<div class="cd"><div class="dl">Credential ID</div><div class="dv">' + SVU.escapeHtml(exam.certId) + "</div></div>" +
+      '<div class="cd"><div class="dl">Final Score</div><div class="dv">' + exam.score + "/" + exam.total + " (" + exam.pct + "%)</div></div>" +
+      '<div class="cd"><div class="dl">Achievement</div><div class="dv">' + SVU.escapeHtml(exam.rank) + "</div></div>" +
+      '<div class="cd"><div class="dl">Issued</div><div class="dv">' + SVU.escapeHtml(exam.issuedVersion) + "</div></div>" +
       "</div>" +
-      '<p class="cert-fineprint">This certificate is issued under the Semantic Versioning License. It is immutable: ' +
-      "per its own curriculum, a published certificate shall never be revised, only deprecated. Verification of this " +
-      "certificate is left as an exercise to the reader. SemVer University is not accredited by the Accrediting Council " +
-      "of Accreditors (est. 1.0.0, also nonexistent). No refunds.</p>" +
+      '<div class="cert-lower">' +
+      '<div class="cert-seal"><span class="s1">SEAL OF ISSUE</span><span class="s2">SVU</span><span class="s3">EST. 1.0.0</span></div>' +
+      '<div class="cert-sigs">' +
+      '<div class="sig">Registrar, Office of Version Integrity</div>' +
+      '<div class="sig">Chair, Council of Patch Numbers</div>' +
+      "</div>" +
+      "</div>" +
+      '<p class="cert-fineprint">SemVer University is not accredited by any accrediting body, including the Accrediting Council ' +
+      "of Accreditors (est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence. " +
+      "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is never " +
+      "revised, only deprecated. No refunds; no payment was taken.</p>" +
       "</div>" +
       '<div class="cert-actions">' +
-      '<button class="btn btn-gold btn-big" id="downloadBtn">⬇ Download PDF Certificate</button>' +
-      '<button class="btn" id="verifyBtn">🔍 Verify Certificate</button>' +
+      '<button class="btn btn-gold btn-big" id="downloadBtn">Download PDF Certificate</button>' +
+      '<button class="btn" id="verifyBtn">Verify Certificate</button>' +
       '<button class="btn" id="copyBtn">Copy Cert ID</button>' +
       '<a class="btn" href="quiz.html">Retake Exam</a>' +
       "</div>";
@@ -50,7 +63,7 @@
         return;
       }
       buildPdf(exam);
-      SVU.toast("Certificate downloaded. Handle with immutable hands.");
+      SVU.toast("Certificate downloaded. Per institutional policy, this action is immutable.");
     });
 
     el("#verifyBtn").addEventListener("click", function () {
@@ -59,7 +72,7 @@
 
     el("#copyBtn").addEventListener("click", function () {
       navigator.clipboard.writeText(exam.certId).then(
-        () => SVU.toast("Certificate ID copied. It verifies against nothing, but it looks official."),
+        () => SVU.toast("Certificate ID copied. It verifies against nothing."),
         () => SVU.toast("Clipboard denied."));
     });
   }
@@ -69,7 +82,7 @@
     const user = SVU.user();
     if (!user) {
       host.innerHTML =
-        '<div class="lock-panel"><div class="lock-emoji">🔒</div>' +
+        '<div class="lock-panel">' +
         "<h2>No certificate yet</h2>" +
         "<p>Certificates require a name — imprinted immutably, per institutional policy. " +
         "Enroll first; the certificate will follow, at a later version.</p>" +
@@ -77,7 +90,7 @@
       host.querySelector("[data-enroll]").addEventListener("click", () => SVU.openModal("loginModal"));
     } else {
       host.innerHTML =
-        '<div class="lock-panel"><div class="lock-emoji">📜</div>' +
+        '<div class="lock-panel">' +
         "<h2>The Council of Patch Numbers requires a passing exam</h2>" +
         "<p>You have not (yet) passed the Final Examination with " + SVU.PASS_MARK + "/10 or better. " +
         "The Council wishes you luck. It has no opinion about your chances.</p>" +
@@ -97,16 +110,16 @@
     const W = 792, H = 612, CX = W / 2;
     const NAVY = [28, 37, 84];
     const GOLD = [176, 141, 44];
-    const GOLD_DARK = [140, 110, 30];
     const GRAY = [110, 112, 122];
     const INK = [32, 36, 47];
+    const PAPER = [252, 251, 247];
 
     doc.setProperties({
-      title: "SemVer University — Principal SemVer Practitioner",
+      title: "SemVer University — " + CREDENTIAL,
       author: "SemVer University (nonexistent)",
-      subject: "Certificate " + exam.certId,
-      keywords: "semver, semantic versioning, certificate, joke, " + exam.certId,
-      creator: "SemVer University Office of Certificates & Seals",
+      subject: "Credential " + exam.certId,
+      keywords: "semver, semantic versioning, certificate, " + exam.certId,
+      creator: "SemVer University — Office of Version Integrity",
     });
 
     function centered(text, y, font, size, color, charSpace) {
@@ -115,6 +128,15 @@
       doc.setTextColor(color[0], color[1], color[2]);
       if (charSpace) doc.setCharSpace(charSpace);
       doc.text(text, CX, y, { align: "center" });
+      if (charSpace) doc.setCharSpace(0);
+    }
+
+    function centeredAt(text, x, y, font, size, color, charSpace, align) {
+      doc.setFont(font[0], font[1]);
+      doc.setFontSize(size);
+      doc.setTextColor(color[0], color[1], color[2]);
+      if (charSpace) doc.setCharSpace(charSpace);
+      doc.text(text, x, y, { align: align || "center" });
       if (charSpace) doc.setCharSpace(0);
     }
 
@@ -140,33 +162,33 @@
       return y;
     }
 
-    /* borders */
-    doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
-    doc.setLineWidth(2.5);
-    doc.rect(24, 24, W - 48, H - 48);
-    doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
-    doc.setLineWidth(0.8);
-    doc.rect(34, 34, W - 68, H - 68);
+    /* paper */
+    doc.setFillColor(PAPER[0], PAPER[1], PAPER[2]);
+    doc.rect(0, 0, W, H, "f");
 
-    /* corner dots */
-    [[44, 44], [W - 44, 44], [44, H - 44], [W - 44, H - 44]].forEach(function (p) {
-      doc.setFillColor(GOLD[0], GOLD[1], GOLD[2]);
-      doc.circle(p[0], p[1], 3, "f");
-    });
+    /* frame: quiet double border, no ornament */
+    doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
+    doc.setLineWidth(1.4);
+    doc.rect(28, 28, W - 56, H - 56);
+    doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
+    doc.setLineWidth(0.7);
+    doc.rect(36, 36, W - 72, H - 72);
 
     /* header */
-    centered("SEMVER UNIVERSITY", 92, ["times", "bold"], 30, NAVY, 3);
-    centered("Office of Version Integrity · Founded in version 1.0.0 · Accreditation: none", 112, ["times", "italic"], 10.5, GRAY, 0);
-
-    centered("PRINCIPAL SEMVER PRACTITIONER", 150, ["times", "bold"], 15.5, NAVY, 1.5);
+    centered("SEMVER UNIVERSITY", 80, ["times", "bold"], 17, NAVY, 4);
+    centered("Office of Version Integrity", 98, ["times", "italic"], 9.5, GRAY, 1.5);
     doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
     doc.setLineWidth(1);
-    doc.line(CX - 130, 162, CX + 130, 162);
+    doc.line(CX - 160, 110, CX + 160, 110);
 
-    centered("This certifies that", 190, ["times", "italic"], 11, GRAY, 0);
+    /* credential */
+    centered(CREDENTIAL, 148, ["times", "bold"], 28, NAVY, 0.5);
+    centered("PROFESSIONAL CERTIFICATION", 168, ["helvetica", "bold"], 7.5, GRAY, 3);
+
+    centered("This is to certify that", 198, ["times", "italic"], 10.5, GRAY, 0);
 
     /* name (auto-shrink for the long-named among us) */
-    let fs = 34;
+    let fs = 32;
     doc.setFont("times", "bold");
     doc.setFontSize(fs);
     while (doc.getTextWidth(exam.name) > 520 && fs > 16) {
@@ -174,76 +196,74 @@
       doc.setFontSize(fs);
     }
     doc.setTextColor(INK[0], INK[1], INK[2]);
-    doc.text(exam.name, CX, 226, { align: "center" });
+    doc.text(exam.name, CX, 230, { align: "center" });
     const nw = Math.min(doc.getTextWidth(exam.name) + 48, 580);
     doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
     doc.setLineWidth(0.8);
-    doc.line(CX - nw / 2, 238, CX + nw / 2, 238);
+    doc.line(CX - nw / 2, 242, CX + nw / 2, 242);
 
     /* body */
     wrapCentered(
-      'has completed the full curriculum of "Semantic Versioning: From Zero to Breaking Change" ' +
-      "(five lessons and one examination of questionable reliability) and passed the Final Examination " +
-      "with a score of",
-      560, ["times", "normal"], 11.5, INK, 262, 15
+      "has satisfied the requirements for the credential of " + CREDENTIAL +
+      ", awarded upon successful completion of \u201C" + COURSE +
+      "\u201D and the associated Final Examination.",
+      560, ["times", "normal"], 11, INK, 266, 15
     );
 
-    /* score + rank */
-    doc.setFont("times", "bold");
-    doc.setFontSize(17);
-    doc.setTextColor(GOLD_DARK[0], GOLD_DARK[1], GOLD_DARK[2]);
-    doc.text(
-      exam.score + "/" + exam.total + " (" + exam.pct + "%)  —  Rank Achieved: " + exam.rank,
-      CX, 322, { align: "center" }
-    );
+    /* details block — professional credentials have one; jokes do not */
+    doc.setDrawColor(200, 198, 190);
+    doc.setLineWidth(0.5);
+    doc.line(CX - 290, 302, CX + 290, 302);
+    doc.line(CX - 290, 348, CX + 290, 348);
+    const cols = [160, 320, 480, 640];
+    const labels = ["CREDENTIAL ID", "FINAL SCORE", "ACHIEVEMENT", "ISSUED"];
+    const values = [exam.certId, exam.score + "/" + exam.total + " (" + exam.pct + "%)", exam.rank, exam.issuedVersion];
+    cols.forEach(function (x, i) {
+      centeredAt(labels[i], x, 318, ["helvetica", "bold"], 6.5, GRAY, 1.2);
+      centeredAt(values[i], x, 336, ["times", "bold"], 11, INK, 0);
+    });
 
-    centered(
-      "Certificate ID: " + exam.certId + "   ·   Issued: " + exam.issuedVersion +
-      " (a CalVer hybrid; we're not monsters)   ·   Attempt #" + exam.attempts,
-      344, ["times", "normal"], 9.5, GRAY, 0
-    );
-
-    /* seal */
+    /* seal — restrained: double ring, monogram, no proclamations */
     (function drawSeal(cx, cy) {
       doc.setDrawColor(GOLD[0], GOLD[1], GOLD[2]);
       doc.setLineWidth(2);
-      doc.circle(cx, cy, 46);
+      doc.circle(cx, cy, 44);
       doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
       doc.setLineWidth(0.8);
-      doc.circle(cx, cy, 39);
-      centered("APPROVED", cy - 12, ["times", "bold"], 8, NAVY, 1);
+      doc.circle(cx, cy, 37);
+      centeredAt("SEAL OF ISSUE", cx, cy - 14, ["helvetica", "bold"], 6, GRAY, 1);
       doc.setFont("times", "bold");
-      doc.setFontSize(17);
+      doc.setFontSize(16);
       doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
       doc.text("SVU", cx, cy + 6, { align: "center" });
-      centered("EST. 1.0.0", cy + 20, ["times", "normal"], 7, GRAY, 0.5);
-    })(668, 452);
+      centeredAt("EST. 1.0.0", cx, cy + 20, ["times", "normal"], 6.5, GRAY, 0.5);
+    })(165, 452);
 
-    /* signatures */
-    [[170, "Dean of Minor Bumps"], [400, "President of Major Breaks"]].forEach(function (s) {
+    /* signatures — titles, not personalities */
+    [[470, "Registrar, Office of Version Integrity"], [640, "Chair, Council of Patch Numbers"]].forEach(function (s) {
       doc.setDrawColor(INK[0], INK[1], INK[2]);
       doc.setLineWidth(0.8);
-      doc.line(s[0] - 80, 470, s[0] + 80, 470);
+      doc.line(s[0] - 70, 468, s[0] + 70, 468);
       doc.setFont("times", "italic");
-      doc.setFontSize(10);
+      doc.setFontSize(9.5);
       doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
-      doc.text(s[1], s[0], 484, { align: "center" });
+      doc.text(s[1], s[0], 483, { align: "center" });
     });
 
-    /* fine print */
+    /* fine print — the humor is quarantined here */
     wrapCentered(
-      "This certificate is issued under the Semantic Versioning License. It is immutable: per its own curriculum, " +
-      "a published certificate shall never be revised, only deprecated.",
-      640, ["helvetica", "normal"], 7.5, GRAY, 540, 10
+      "SemVer University is not accredited by any accrediting body, including the Accrediting Council of Accreditors " +
+      "(est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence.",
+      660, ["helvetica", "normal"], 7, GRAY, 524, 10
     );
     wrapCentered(
-      "Verification of this certificate is left as an exercise to the reader. SemVer University is not accredited by " +
-      "the Accrediting Council of Accreditors (est. 1.0.0, also nonexistent). No refunds.",
-      640, ["helvetica", "normal"], 7.5, GRAY, 556, 10
+      "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is " +
+      "never revised, only deprecated. No refunds; no payment was taken.",
+      660, ["helvetica", "normal"], 7, GRAY, 548, 10
     );
 
     const filename =
-      "SemVer-University-Certificate_" + slug(exam.name) + "_" + exam.certId + ".pdf";
+      "SemVer-University_Certificate_" + slug(exam.name) + "_" + exam.certId + ".pdf";
     doc.save(filename);
     return filename;
   }
