@@ -103,11 +103,19 @@
   SVU.PASS_MARK = 8; // 8 of 10 to pass. The Council is generous, not weak.
 
   SVU.progress = function () {
+    let p = null;
     try {
-      return JSON.parse(localStorage.getItem(PKEY)) || { lessons: {} };
+      p = JSON.parse(localStorage.getItem(PKEY));
     } catch (e) {
-      return { lessons: {} };
+      p = null;
     }
+    // Your localStorage is a third-party dependency: validate its shape.
+    // Corrupted or foreign values must not take the university down (Lesson 4).
+    if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
+    if (!p.lessons || typeof p.lessons !== "object" || Array.isArray(p.lessons)) {
+      p.lessons = {};
+    }
+    return p;
   };
 
   SVU.markViewed = function (id) {
@@ -126,7 +134,8 @@
 
   SVU.exam = function () {
     try {
-      return JSON.parse(localStorage.getItem(EKEY));
+      const e = JSON.parse(localStorage.getItem(EKEY));
+      return e && typeof e === "object" ? e : null;
     } catch (e) {
       return null;
     }
