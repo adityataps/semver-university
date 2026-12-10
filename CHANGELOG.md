@@ -9,6 +9,15 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-10
+
+### Changed
+
+- Lesson 3 is now cataloged as **Advanced Concepts** (pre-releases, metadata
+  & ranges). The syllabus is unchanged; only the branding has been upgraded.
+  Note the precedent: a rebrand has LOWER precedence than the substance it
+  rebrands — `Advanced Concepts < the actual material`.
+
 ## [1.2.0] - 2026-12-10
 
 ### Changed
@@ -69,7 +78,9 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/adityataps/semver-university/releases/tag/v1.2.1
+[1.2.0]: https://github.com/adityataps/semver-university/releases/tag/v1.2.0
 [1.1.0]: https://github.com/adityataps/semver-university/releases/tag/v1.1.0
 [1.0.1]: https://github.com/adityataps/semver-university/releases/tag/v1.0.1
 [1.0.0]: https://github.com/adityataps/semver-university/releases/tag/v1.0.0
