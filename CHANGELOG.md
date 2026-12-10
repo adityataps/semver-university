@@ -9,6 +9,24 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+### Changed
+
+- Certificate presentation overhauled after peer review by the (nonexistent)
+  Accrediting Council of Accreditors: quiet paper, restrained typography, a
+  details block, two signatures, and a seal that no longer shouts "APPROVED".
+  The humor has been quarantined in the fine print, where it can do no harm.
+  The attempt count no longer appears on the certificate. Dignity retained.
+- Exam ranks demoted from wizardry to paperwork:
+  - Certified Bump Wizard → **Exemplary Alignment**
+  - Senior Patch Magus → **Substantial Alignment**
+  - Competent Minor Overlord → **Adequate Alignment**
+- Decorative emoji retired site-wide, effective immediately. The university is
+  dry now, not decorative. The favicon remains, as a professional courtesy.
+- Tone adjustment, department-wide: drier, less whimsical, more sardonic.
+  The Council is now also unavailable for enthusiasm.
+
 ## [1.1.0] - 2026-12-10
 
 ### Changed
