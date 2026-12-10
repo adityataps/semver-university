@@ -72,7 +72,7 @@ python3 -m http.server 8080
 ## Deploy
 
 GitHub Pages, from `main` branch root — already enabled on this repo. Push to `main` and the site
-redeploys. No build step, no dependencies to install, no Council approval required.
+redeploys. No build step, no dependencies to install, no committee approval required.
 
 ## Releases
 
@@ -87,12 +87,12 @@ immutable, and history has consumers.
 10 of 12 pool questions, shuffled per attempt (questions *and* options). Pass mark 8/10.
 Coverage: bump decisions, what 1.0.0 means, 0.x semantics, caret/tilde ranges, pre-release
 precedence, build-metadata equivalence, deprecation removal, when semver is the wrong tool,
-and the immutability rule. Retakes are unlimited; the Council believes in you, allegedly.
+and the immutability rule. Retakes are unlimited; the Office believes in you, allegedly.
 
 ## Disclaimer
 
 This is a joke. It is not affiliated with, endorsed by, or accredited by anyone — including the
-Accrediting Council of Accreditors (est. 1.0.0, also nonexistent). If you use this to study semver
+Accrediting Bureau of Accreditors (est. 1.0.0, also nonexistent). If you use this to study semver
 and it helps, great; the spec at semver.org remains the source of truth. If you put the certificate
 on a résumé, please be the kind of joke people remember fondly.
 

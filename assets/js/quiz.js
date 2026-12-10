@@ -1,7 +1,7 @@
 /* ============================================================
    SemVer University — Final Examination engine.
    12-question pool, 10 drawn per attempt, 8 to pass.
-   The Council of Patch Numbers believes in retryability.
+   The Office of Version Integrity believes in retryability.
    ============================================================ */
 
 (function () {
@@ -141,9 +141,9 @@
   ];
 
   const RANKS = [
-    { min: 100, title: "Exemplary Alignment", note: "The Council has no notes. This is considered unsettling." },
+    { min: 100, title: "Exemplary Alignment", note: "The Office has no notes. This is considered unsettling." },
     { min: 90, title: "Substantial Alignment", note: "Minor deviations noted and filed under \u201Cadequate.\u201D" },
-    { min: 80, title: "Adequate Alignment", note: "Sufficient. The Council uses \u201Csufficient\u201D as a compliment." },
+    { min: 80, title: "Adequate Alignment", note: "Sufficient. The Office uses \u201Csufficient\u201D as a compliment." },
   ];
 
   function rankFor(pct) {
@@ -197,8 +197,8 @@
       el("#lockEnroll").style.display = "none";
       el("#lockLessons").style.display = "block";
       el("#lockLessons").querySelector("p").innerHTML =
-        "You have completed <b>" + done + "/5</b> lessons. The Council does not recommend " +
-        "skipping the curriculum, but the Council also does not have the authority to stop you. " +
+        "You have completed <b>" + done + "/5</b> lessons. The Office does not recommend " +
+        "skipping the curriculum, but the Office also does not have the authority to stop you. " +
         '<a href="#" id="braveryLink">Proceed anyway (against advice)</a>.';
       el("#braveryLink").onclick = function (e) {
         e.preventDefault();
@@ -223,12 +223,12 @@
     } else if (prev) {
       el("#startBlurb").innerHTML =
         "Previous attempt: <b>" + prev.score + "/" + prev.total + "</b> — below the passing mark of " +
-        SVU.PASS_MARK + "/10. The Council has seen worse. It has also seen better. Begin.";
+        SVU.PASS_MARK + "/10. The Office has seen worse. It has also seen better. Begin.";
       el("#startBtn").textContent = "Attempt the Exam Again";
     }
     el("#startBtn").onclick = startExam;
     el("#attemptsNote").textContent =
-      SVU.attempts() > 0 ? "Attempt #" + (SVU.attempts() + 1) + " recorded. The Council\u2019s confidence in you has been documented. It is low, but documented." : "";
+      SVU.attempts() > 0 ? "Attempt #" + (SVU.attempts() + 1) + " recorded. The Office\u2019s confidence in you has been documented. It is low, but documented." : "";
   }
 
   function startExam() {
@@ -285,7 +285,7 @@
     const ex = el("#quizExplain");
     ex.innerHTML =
       '<span class="verdict ' + (chosen.ok ? "ok" : "no") + '">' +
-      (chosen.ok ? "✓ Correct. The Council notes your competence." : "✗ Incorrect. The Council notes everything.") +
+      (chosen.ok ? "✓ Correct. The Office notes your competence." : "✗ Incorrect. The Office notes everything.") +
       "</span><br>" + SVU.escapeHtml(q.why);
     ex.classList.add("show");
 
@@ -342,16 +342,16 @@
       document.getElementById("copyCertId").addEventListener("click", function () {
         navigator.clipboard.writeText(certId).then(
           () => SVU.toast("Certificate ID copied. Present it with confidence; it verifies against nothing."),
-          () => SVU.toast("Clipboard denied. The Council is unimpressed by your browser."));
+          () => SVU.toast("Clipboard denied. The Office is unimpressed by your browser."));
       });
     } else {
       panel.innerHTML =
         '<div class="result-screen">' +
         "<h2>NOT PASSED</h2>" +
         '<p class="score-line">' + score + "/" + total + " (" + pct + "%)</p>" +
-        '<p>The passing mark is ' + SVU.PASS_MARK + "/10. The Council of Patch Numbers has reviewed your work " +
+        '<p>The passing mark is ' + SVU.PASS_MARK + "/10. The Office of Version Integrity has reviewed your work " +
         "and would like you to know it 'has seen worse'. Review the lessons — especially the ones about breaking changes — " +
-        "and retake. Questions are reshuffled every attempt; the Council\u2019s opinion is not.</p>" +
+        "and retake. Questions are reshuffled every attempt; the Office\u2019s opinion is not.</p>" +
         '<div class="cert-actions">' +
         '<button class="btn btn-gold" id="retakeBtn">Retake the Exam</button>' +
         '<a class="btn" href="index.html#curriculum">Back to Lessons</a>' +

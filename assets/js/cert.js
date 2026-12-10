@@ -42,10 +42,10 @@
       '<div class="cert-seal"><span class="s1">SEAL OF ISSUE</span><span class="s2">SVU</span><span class="s3">EST. 1.0.0</span></div>' +
       '<div class="cert-sigs">' +
       '<div class="sig">Registrar, Office of Version Integrity</div>' +
-      '<div class="sig">Chair, Council of Patch Numbers</div>' +
+      '<div class="sig">Chair, Board of Examiners</div>' +
       "</div>" +
       "</div>" +
-      '<p class="cert-fineprint">SemVer University is not accredited by any accrediting body, including the Accrediting Council ' +
+      '<p class="cert-fineprint">SemVer University is not accredited by any accrediting body, including the Accrediting Bureau ' +
       "of Accreditors (est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence. " +
       "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is never " +
       "revised, only deprecated. No refunds; no payment was taken.</p>" +
@@ -91,9 +91,9 @@
     } else {
       host.innerHTML =
         '<div class="lock-panel">' +
-        "<h2>The Council of Patch Numbers requires a passing exam</h2>" +
+        "<h2>The Office of Version Integrity requires a passing exam</h2>" +
         "<p>You have not (yet) passed the Final Examination with " + SVU.PASS_MARK + "/10 or better. " +
-        "The Council wishes you luck. It has no opinion about your chances.</p>" +
+        "The Office wishes you luck. It has no opinion about your chances.</p>" +
         '<a class="btn btn-gold" href="quiz.html">Take the Final Exam →</a></div>';
     }
   }
@@ -240,7 +240,7 @@
     })(165, 452);
 
     /* signatures — titles, not personalities */
-    [[470, "Registrar, Office of Version Integrity"], [640, "Chair, Council of Patch Numbers"]].forEach(function (s) {
+    [[470, "Registrar, Office of Version Integrity"], [640, "Chair, Board of Examiners"]].forEach(function (s) {
       doc.setDrawColor(INK[0], INK[1], INK[2]);
       doc.setLineWidth(0.8);
       doc.line(s[0] - 70, 468, s[0] + 70, 468);
@@ -252,7 +252,7 @@
 
     /* fine print — the humor is quarantined here */
     wrapCentered(
-      "SemVer University is not accredited by any accrediting body, including the Accrediting Council of Accreditors " +
+      "SemVer University is not accredited by any accrediting body, including the Accrediting Bureau of Accreditors " +
       "(est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence.",
       660, ["helvetica", "normal"], 7, GRAY, 524, 10
     );
