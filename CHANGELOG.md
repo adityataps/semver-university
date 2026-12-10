@@ -9,6 +9,17 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-10
+
+### Changed
+
+- The `finality` question, corrected per faculty review: `4.0.0-final_final`
+  is now a joke answer, not the correct answer. The trick answer has been
+  demoted to the explanation, where tricks belong. The correct answer is
+  now simply `4.0.0`, and the distractors have been upgraded to actual
+  versions — including `4.0.0-FINAL-FINAL`, which is grammatically legal
+  and judgmentally illegal.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added
