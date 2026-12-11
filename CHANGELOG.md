@@ -9,6 +9,17 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-11
+
+### Added
+
+- Footer icon links: the source on GitHub, the author's website
+  (tapshalkar.com), and LinkedIn. A joke university must still acknowledge
+  the existence of the non-joke internet.
+- The footer version now reads live from the GitHub releases feed, so the
+  institution can no longer claim a version it has not shipped. The
+  committed seed stands as fallback when offline or rate-limited.
+
 ## [1.7.2] - 2026-12-11
 
 ### Fixed
@@ -239,7 +250,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/adityataps/semver-university/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/adityataps/semver-university/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/adityataps/semver-university/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/adityataps/semver-university/compare/v1.6.0...v1.7.0
