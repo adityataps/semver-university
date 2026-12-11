@@ -9,6 +9,24 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-11
+
+### Added
+
+- The landing page names the course: a gold-outlined badge under the
+  university name reads THE COURSE · From 0.0.0 to Hero. The certificate,
+  the PDF and the search metadata already used the title; the first page a
+  visitor sees now does too.
+
+### Fixed
+
+- Phones get the screen back. At phone widths the header no longer sticks to
+  the top (it pinned about a fifth of the screen and hid the top of each exam
+  question) and packs into two rows instead of three. Lesson titles shrink,
+  with their parenthetical subtitles on a smaller second line. The
+  certificate name scales to the screen and no longer spills past the frame
+  on a 320px phone. Footer icons get 44px tap targets. Desktop is unchanged.
+
 ## [1.10.1] - 2026-12-11
 
 ### Fixed
@@ -287,7 +305,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/adityataps/semver-university/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/adityataps/semver-university/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/adityataps/semver-university/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/adityataps/semver-university/compare/v1.8.0...v1.9.0
