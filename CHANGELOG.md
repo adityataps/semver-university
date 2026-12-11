@@ -9,6 +9,15 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-11
+
+### Added
+
+- The certificate now names its issuer: `semver.tapshalkar.com` sits as the
+  last line inside the frame, on both the on-page preview and the PDF, where
+  it is a clickable link. The fine print moved up 6pt to make room. A
+  credential that verifies against nothing now at least points somewhere.
+
 ## [1.9.0] - 2026-12-11
 
 ### Added
@@ -267,7 +276,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/adityataps/semver-university/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/adityataps/semver-university/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/adityataps/semver-university/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/adityataps/semver-university/compare/v1.7.1...v1.7.2
