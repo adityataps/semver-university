@@ -330,6 +330,25 @@
     });
   }
 
+  /* ---------------- footer: live site version ---------------- */
+
+  // The footer states the site's current version. The committed seed keeps it
+  // honest-ish while offline; the GitHub releases feed keeps it honest always.
+  function refreshFooterVersion() {
+    const el = document.querySelector(".js-site-version");
+    if (!el) return;
+    fetch("https://api.github.com/repos/adityataps/semver-university/releases/latest", {
+      headers: { accept: "application/vnd.github+json" },
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.tag_name) return;
+        const v = String(j.tag_name).replace(/^v/, "");
+        if (/^\d+\.\d+\.\d+(?:[-.][0-9A-Za-z.]+)?$/.test(v)) el.textContent = v;
+      })
+      .catch(function () { /* offline or rate-limited: the seed stands */ });
+  }
+
   /* ---------------- boot ---------------- */
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -337,6 +356,7 @@
     injectCookieBanner();
     SVU.renderUser();
     SVU.renderProgress();
+    refreshFooterVersion();
 
     // Lesson pages mark themselves viewed on load. Attendance is automatic,
     // as becomes an unaccredited institution.
