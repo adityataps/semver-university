@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:02,867 --> 00:00:07,883
+Every release passes through the Bump Ceremony. Three numbers. Three promises.
+
+2
+00:00:09,667 --> 00:00:14,834
+A bug is found. The fix changes nothing anyone asked for. PATCH: it was always a bug.
+
+3
+00:00:14,834 --> 00:00:17,682
+The consumer notices nothing. That is the point.
+
+4
+00:00:17,682 --> 00:00:24,096
+A feature is requested. It is additive, optional, and does not break anyone. MINOR: it was always a feature.
+
+5
+00:00:24,096 --> 00:00:27,605
+Consumers on the minor train upgrade and nothing explodes.
+
+6
+00:00:27,615 --> 00:00:33,800
+A function is renamed for clarity. Clarity is not compatibility. MAJOR: it was always broken. For you.
+
+7
+00:00:33,800 --> 00:00:37,896
+The old name is gone. The consumer's build is on fire. This is a MAJOR.
+
+8
+00:00:37,896 --> 00:00:45,760
+Until 1.0.0, everything may change, and nothing is promised. 1.0.0 is when the promises begin.
+
+9
+00:00:45,763 --> 00:00:49,491
+Three numbers. Three promises. That is the whole ceremony.

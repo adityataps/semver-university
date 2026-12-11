@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:02,867 --> 00:00:06,757
+Every package has dependencies. Some are small. Some are load-bearing.
+
+2
+00:00:06,757 --> 00:00:10,337
+One of them was eleven lines of code that added padding to a string.
+
+3
+00:00:10,337 --> 00:00:15,358
+One package, depended on by thousands — a pyramid held up by eleven lines.
+
+4
+00:00:16,204 --> 00:00:20,283
+The maintainers unpublished it. The internet, being the internet, noticed.
+
+5
+00:00:20,283 --> 00:00:24,014
+One unpublish. Ten million builds. A lesson nobody asked for.
+
+6
+00:00:24,014 --> 00:00:27,332
+Versions as bookkeeping: numbers that only count.
+
+7
+00:00:27,332 --> 00:00:30,598
+Versions as promises: numbers that mean something.
+
+8
+00:00:32,280 --> 00:00:36,772
+SemVer University. The promises are fake. The curriculum is not.

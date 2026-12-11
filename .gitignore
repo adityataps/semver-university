@@ -11,6 +11,10 @@ videos/manim/.venv/
 videos/slides/
 media/
 
+# Approved recordings (Board of Examiners ruling 1.0.0): published lectures + captions
+!videos/published/*.mp4
+!videos/published/*.vtt
+
 # OS noise
 .DS_Store
 __pycache__/
