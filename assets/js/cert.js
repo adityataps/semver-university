@@ -16,6 +16,7 @@
 
   var COURSE = "From 0.0.0 to Hero";
   var CREDENTIAL = "Principal SemVer Practitioner";
+  var SITE_URL = "semver.tapshalkar.com";
 
   /* Stylized signature squiggles: absolute cubic-bezier points in a 140x30
      box (baseline y=27). One geometry source feeds both the SVG preview and
@@ -80,6 +81,7 @@
       "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is never " +
       "revised, only deprecated. No refunds; no payment was taken. The signature marks above are decorative, non-unique, " +
       "and witness nothing.</p>" +
+      '<p class="cert-url"><a href="https://' + SITE_URL + '/">' + SITE_URL + "</a></p>" +
       "</div>" +
       '<div class="cert-actions">' +
       '<button class="btn btn-gold btn-big" id="downloadBtn">Download PDF Certificate</button>' +
@@ -298,14 +300,24 @@
     wrapCentered(
       "SemVer University is not accredited by any accrediting body, including the Accrediting Bureau of Accreditors " +
       "(est. 1.0.0, also nonexistent). This credential verifies against nothing, including this sentence.",
-      660, ["helvetica", "normal"], 7, GRAY, 524, 10
+      660, ["helvetica", "normal"], 7, GRAY, 518, 10
     );
     wrapCentered(
       "Issued under the Semantic Versioning License; immutable per institutional policy — a published certificate is " +
       "never revised, only deprecated. No refunds; no payment was taken. The signature marks above are decorative, " +
       "non-unique, and witness nothing.",
-      660, ["helvetica", "normal"], 7, GRAY, 548, 10
+      660, ["helvetica", "normal"], 7, GRAY, 542, 10
     );
+
+    /* issuer URL — the last line inside the frame, and clickable */
+    (function drawSiteUrl(y) {
+      const cs = 0.8, size = 7;
+      centered(SITE_URL, y, ["helvetica", "bold"], size, NAVY, cs);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(size);
+      const w = doc.getTextWidth(SITE_URL) + cs * (SITE_URL.length - 1);
+      doc.link(CX - w / 2, y - size, w, size + 2, { url: "https://" + SITE_URL + "/" });
+    })(566);
 
     const filename =
       "SemVer-University_Certificate_" + slug(exam.name) + "_" + exam.certId + ".pdf";

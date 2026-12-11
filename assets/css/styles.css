@@ -644,6 +644,9 @@ video.lecture-video {
 .cert-sigs .sig span { display: block; border-top: 1.5px solid var(--ink); padding-top: 6px; }
 
 .cert-fineprint { font-size: 0.68rem; color: var(--muted); margin-top: 30px; font-family: var(--sans); }
+.cert-url { font-family: var(--sans); font-size: 0.68rem; font-weight: bold; letter-spacing: 1px; margin: 10px 0 0; }
+.cert-url a { color: var(--navy); text-decoration: none; }
+.cert-url a:hover { text-decoration: underline; }
 
 .cert-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 50px; }
 
