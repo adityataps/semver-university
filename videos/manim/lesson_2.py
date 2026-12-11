@@ -147,7 +147,7 @@ class L2S3_Minor(Scene):
                   Transform(z_dig, mono("0", 52, STEEL).move_to(slots[2][0])), run_time=0.6)
         self.play(FadeIn(consumer_fig), FadeIn(approve), Indicate(consumer_fig, scale_factor=1.08), run_time=1.0)
         self.play(Write(banner), run_time=1.2)
-        self.wait(1.5)
+        self.wait(4.7)
         fade_all(self)
 
 

@@ -132,7 +132,7 @@ class L5S3_Defense(Scene):
         policy.next_to(judge, DOWN, buff=0.5)
         self.play(FadeIn(judge, scale=0.85), run_time=1.0)
         self.play(Write(policy), run_time=1.0)
-        self.wait(1.5)
+        self.wait(5.7)
         fade_all(self)
 
 

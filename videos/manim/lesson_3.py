@@ -153,7 +153,7 @@ class L3S4_ZeroX(Scene):
         note = mono("0.x: the minor is the major. read the changelog like it's billed hourly", 20, GOLD)
         note.move_to(DOWN * 2.8)
         self.play(Write(note), run_time=1.4)
-        self.wait(1.5)
+        self.wait(10.1)
         fade_all(self)
 
 

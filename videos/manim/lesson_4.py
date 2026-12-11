@@ -100,7 +100,7 @@ class L4S3_FunMajors(Scene):
             for i, c in enumerate(confetti)
         ], run_time=2.2)
         self.play(Indicate(tile), run_time=0.8)
-        self.wait(1.0)
+        self.wait(3.6)
         fade_all(self)
 
 
@@ -133,7 +133,7 @@ class L4S4_ZeroXPurgatory(Scene):
         self.play(consumer_fig.animate.shift(RIGHT * 1.2), run_time=1.0)
         self.play(FadeIn(pin), Write(exact), run_time=0.9)
         self.play(consumer_fig.animate.shift(LEFT * 1.2), run_time=1.0)
-        self.wait(1.0)
+        self.wait(5.2)
         fade_all(self)
 
 
@@ -174,7 +174,7 @@ class L4S5_Ghost(Scene):
         api = mono("/v1/  /v2/", 26, GOLD_SOFT)
         api.move_to(DOWN * 2.4)
         self.play(Write(api), run_time=1.0)
-        self.wait(1.2)
+        self.wait(6.0)
         fade_all(self)
 
 
