@@ -775,6 +775,10 @@ video.lecture-video {
 }
 .site-footer a { color: var(--gold-2); }
 .site-footer .fineprint { font-size: 0.75rem; color: #9aa0c0; }
+.site-footer .footer-links { display: flex; gap: 16px; margin: 14px 0 2px; }
+.site-footer .footer-links a { display: inline-flex; align-items: center; color: #cfd3e8; }
+.site-footer .footer-links a:hover { color: var(--gold-2); }
+.site-footer .footer-links svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* ---------- 404 ---------- */
 
