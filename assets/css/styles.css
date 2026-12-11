@@ -821,4 +821,23 @@ video.lecture-video {
   .cert-details .cd { flex: 1 1 45%; margin-bottom: 8px; }
   .cert-lower { flex-direction: column; align-items: center; }
   .cert-sigs { flex-direction: column; gap: 18px; align-items: center; }
+
+  /* Phones: the header scrolls away instead of pinning ~a fifth of the
+     screen, and packs into two rows — brand + account, then the nav. */
+  .site-header { position: static; }
+  .header-inner { gap: 6px 10px; padding-top: 8px; padding-bottom: 6px; }
+  .brand { order: 1; }
+  .header-user { order: 2; margin-left: auto; }
+  .main-nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+  .main-nav > a, .nav-drop-btn { padding: 8px 6px; }
+
+  /* Lesson titles: the parenthetical subtitle drops to its own, smaller line. */
+  h1 { font-size: 1.75rem; }
+  h1 .muted { display: block; font-size: 0.62em; margin-top: 4px; }
+
+  .cert-sheet .cert-name { font-size: clamp(1.35rem, 7.5vw, 1.8rem); padding: 0 8px 6px; max-width: 100%; overflow-wrap: anywhere; }
+
+  /* Footer icons: 44px tap targets, same visual spacing. */
+  .site-footer .footer-links { gap: 0; margin-left: -13px; }
+  .site-footer .footer-links a { padding: 13px; }
 }
