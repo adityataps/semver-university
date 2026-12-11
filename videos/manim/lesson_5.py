@@ -19,6 +19,15 @@ def np_array(x, y, z):
     return np.array([x, y, z], dtype=float)
 
 
+class L5S0_Title(Scene):
+    def construct(self):
+        set_bg(self)
+        card = title_card()
+        self.play(FadeIn(card, lag_ratio=0.3), run_time=1.2)
+        self.wait(0.9)
+        fade_all(self, run_time=0.8)
+
+
 class L5S1_Courtroom(Scene):
     def construct(self):
         set_bg(self)

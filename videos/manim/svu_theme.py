@@ -71,6 +71,15 @@ def end_card(lesson_label):
     return VGroup(seal, uni, sub).arrange(DOWN, buff=0.55)
 
 
+def title_card():
+    """Standard intro: seal, university name, office line. Fades in, holds,
+    fades out — the only advertising this institution runs."""
+    seal = svu_seal(0.95)
+    uni = mono("SemVer University", 36, GOLD_SOFT, BOLD)
+    sub = mono("Office of Version Integrity · est. 1.0.0", 20, STEEL)
+    return VGroup(seal, uni, sub).arrange(DOWN, buff=0.45)
+
+
 def consumer(x=0, scale=1.0):
     """A confused consumer: stick figure with a laptop. The only recurring
     character, and the only one who pays for our decisions."""

@@ -29,6 +29,15 @@ def version_tag(digits="1.2.3", width=2.0):
     return VGroup(box, cap)
 
 
+class L2S0_Title(Scene):
+    def construct(self):
+        set_bg(self)
+        card = title_card()
+        self.play(FadeIn(card, lag_ratio=0.3), run_time=1.2)
+        self.wait(0.9)
+        fade_all(self, run_time=0.8)
+
+
 class L2S1_Podium(Scene):
     def construct(self):
         set_bg(self)
