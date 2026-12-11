@@ -21,13 +21,17 @@ deterministic, cheap, and on-brand for a university that versioned its own jokes
 
 ## Status
 
-| Lesson | Storyboard | Audio | Visuals | Render |
+| Lesson | Storyboard | Manim scenes | Audio | Render |
 |---|---|---|---|---|
-| 1 — The Day the Padding Stopped (left-pad) | ✅ | ⬜ | ⬜ | ⬜ |
-| 2 — The Bump Ceremony | ✅ | ⬜ | ⬜ | ⬜ |
-| 3 — The Number Line (Manim ranges) | ✅ | ⬜ | ⬜ | ⬜ |
-| 4 — Forbidden Bump Techniques (museum tour) | ✅ | ⬜ | ⬜ | ⬜ |
-| 5 — The Yank (courtroom drama) | ✅ | ⬜ | ⬜ | ⬜ |
+| 1 — The Day the Padding Stopped (left-pad) | ✅ | ✅ `lesson_1.py` · 5 scenes | ⬜ subcaptions only | ⬜ |
+| 2 — The Bump Ceremony | ✅ | ✅ `lesson_2.py` · 6 scenes | ⬜ subcaptions only | ⬜ |
+| 3 — The Number Line (Manim ranges) | ✅ | ✅ `lesson_3.py` · 6 scenes | ⬜ subcaptions only | ✅ draft (-ql) |
+| 4 — Forbidden Bump Techniques (museum tour) | ✅ | ✅ `lesson_4.py` · 7 scenes | ⬜ subcaptions only | ⬜ |
+| 5 — The Yank (courtroom drama) | ✅ | ✅ `lesson_5.py` · 6 scenes | ⬜ subcaptions only | ⬜ |
+
+Scene source lives in `videos/manim/` (committed; rendered media and the
+venv are git-ignored). Narration currently ships as per-scene `.srt`
+subcaptions emitted by manim; TTS muxing is the next pipeline step.
 
 ## Why not a generative video model?
 
