@@ -9,6 +9,35 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-11
+
+### Added
+
+- **Lecture videos are live.** All five narrated lessons are published under
+  `videos/published/` and embedded on their lesson pages with a native
+  `<video>` player (480p15, ~5 MB total, same-origin).
+- **Toggleable English captions.** Each video ships a WebVTT caption track
+  generated from the final narration timing, with a `Captions: ON/OFF`
+  button (`assets/js/player.js`). Captions default to off; the toggle is
+  keyboard- and screen-reader accessible (`aria-pressed`).
+- `.gitignore` now admits the approved recordings: the Board of Examiners
+  has ruled in favor of publication (ruling 1.0.0).
+
+### Changed
+
+- Lesson pages replace the storyboard placeholders with working players;
+  the index video notice now points at the live lectures.
+
+## [1.6.0] - 2026-12-10
+
+### Added
+
+- The video pipeline: five Manim scene files (30 scenes + five title cards),
+  `render.sh`, and `narrate.py` (local Kokoro TTS, speed-capped pacing,
+  SRT sidecars). Lesson 3's narrated draft shipped with this release.
+- *This entry was recorded after the fact. The Office of Version Integrity
+  acknowledges the recordkeeping irregularity.*
+
 ## [1.5.0] - 2026-12-10
 
 ### Added
