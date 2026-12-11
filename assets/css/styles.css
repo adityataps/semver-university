@@ -246,6 +246,27 @@ pre code { background: none; border: none; padding: 0; color: inherit; }
   margin: 0 auto 8px;
 }
 .hero .sub { color: #cfd3e8; max-width: 620px; margin: 0 auto 28px; }
+.hero .course-badge {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 4px auto 18px;
+  padding: 7px 18px;
+  border: 1px solid var(--gold-2);
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.1);
+}
+.hero .course-label {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.hero .course-name { font-family: var(--serif); font-weight: bold; font-size: 1.15rem; color: #fff; }
 .hero .seal-big {
   display: inline-flex;
   align-items: center;
