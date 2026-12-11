@@ -9,6 +9,17 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-11
+
+### Fixed
+
+- The credential ID no longer wraps on the certificate preview. The details
+  row gave each column about 145px, and a 17-character ID needs about 160px,
+  so it broke at its last hyphen. The certificate frame widens from 860px to
+  960px, the details row from 660px to 780px, and the ID is now kept on one
+  line, so a narrow window wraps the other columns instead. A credential ID
+  is one token; the Office does not hyphenate identity.
+
 ## [1.10.0] - 2026-12-11
 
 ### Added
@@ -276,7 +287,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/adityataps/semver-university/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/adityataps/semver-university/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/adityataps/semver-university/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/adityataps/semver-university/compare/v1.7.2...v1.8.0
