@@ -1,0 +1,13 @@
+# Terraform hygiene — this repo is PUBLIC; nothing sensitive ships.
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars.backup
+*.auto.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
