@@ -9,6 +9,16 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-10
+
+### Added
+
+- Exam question #14: the docs-only release. A chore change reaches the gate
+  and the automation demands a number. The spec has no bump category for
+  "the prose improved"; the explanation covers why PATCH is the only honest
+  door, and why MINOR and MAJOR would both be lying. Pool: 14 questions,
+  still 10 drawn, still 8 to pass.
+
 ## [1.4.2] - 2026-12-10
 
 ### Fixed
@@ -176,7 +186,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/adityataps/semver-university/compare/v1.4.2...v1.5.0
 [1.4.2]: https://github.com/adityataps/semver-university/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/adityataps/semver-university/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/adityataps/semver-university/compare/v1.3.1...v1.4.0
