@@ -9,6 +9,22 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-11
+
+### Fixed
+
+- Captions now render. The WebVTT sidecars were written with SRT-style comma
+  milliseconds (`00:00:02,867`), but the WebVTT spec requires a decimal point —
+  so browsers parsed zero cues and displayed nothing while the track reported
+  itself loaded. All five caption tracks are now punctuated correctly.
+
+### Removed
+
+- The custom `Captions: ON/OFF` button and `assets/js/player.js`. Caption
+  control is now the player's native menu alone ("English captions"). The Office
+  had approved two redundant controls for accessibility; on review, it was
+  determined that one broken control is already too many.
+
 ## [1.7.1] - 2026-12-11
 
 ### Changed
@@ -223,7 +239,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.7.2...HEAD
+[1.7.2]: https://github.com/adityataps/semver-university/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/adityataps/semver-university/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/adityataps/semver-university/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/adityataps/semver-university/compare/v1.5.0...v1.6.0

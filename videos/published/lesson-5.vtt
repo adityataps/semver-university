@@ -1,45 +1,45 @@
 WEBVTT
 
 1
-00:00:02,867 --> 00:00:09,729
+00:00:02.867 --> 00:00:09.729
 The case of the registry versus version 1.2.3. The charge: rewriting history after publication.
 
 2
-00:00:09,733 --> 00:00:11,194
+00:00:09.733 --> 00:00:11.194
 A contract, retconned.
 
 3
-00:00:11,194 --> 00:00:17,891
+00:00:11.194 --> 00:00:17.891
 The prosecution notes: 1.2.3 was published, installed, trusted — then re-published with different code.
 
 4
-00:00:17,891 --> 00:00:22,311
+00:00:17.891 --> 00:00:22.311
 Typos are fixed by shipping 1.2.4, not by time travel.
 
 5
-00:00:22,311 --> 00:00:28,106
+00:00:22.311 --> 00:00:28.106
 The defense argues it was 'just a typo.' The court's position: published versions are immutable.
 
 6
-00:00:28,105 --> 00:00:30,924
+00:00:28.105 --> 00:00:30.924
 Deprecate — don't delete. History has consumers.
 
 7
-00:00:30,924 --> 00:00:37,822
+00:00:30.924 --> 00:00:37.822
 Verdict: the approved remedies. Ship the fix. Deprecate the broken version with a pointer. Yank it from default resolution.
 
 8
-00:00:37,839 --> 00:00:41,858
+00:00:37.839 --> 00:00:41.858
 And the changelog — the human face of semver. Every bump deserves a line.
 
 9
-00:00:41,858 --> 00:00:44,018
+00:00:41.858 --> 00:00:44.018
 A version without a story is just noise.
 
 10
-00:00:44,039 --> 00:00:50,032
+00:00:44.039 --> 00:00:50.032
 Which is why our certificates are immutable too. Institutional consistency is not a feature.
 
 11
-00:00:50,032 --> 00:00:54,033
+00:00:50.032 --> 00:00:54.033
 It's a personality disorder with a seal on it. Class dismissed.

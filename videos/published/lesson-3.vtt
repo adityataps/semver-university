@@ -1,41 +1,41 @@
 WEBVTT
 
 1
-00:00:02,867 --> 00:00:07,483
+00:00:02.867 --> 00:00:07.483
 Version space is not a number line. It is worse: it is a promise line.
 
 2
-00:00:09,400 --> 00:00:13,041
+00:00:09.400 --> 00:00:13.041
 The caret: from this version up to, but never including, the next major.
 
 3
-00:00:13,041 --> 00:00:18,444
+00:00:13.041 --> 00:00:18.444
 1.9.9 qualifies. 2.0.0 does not. The wall is the major.
 
 4
-00:00:18,467 --> 00:00:21,903
+00:00:18.467 --> 00:00:21.903
 The tilde: patch-level freedom only. The minor stays a wall.
 
 5
-00:00:21,903 --> 00:00:25,733
+00:00:21.903 --> 00:00:25.733
 1.3.0 dims dramatically. It was never in scope.
 
 6
-00:00:25,733 --> 00:00:32,298
+00:00:25.733 --> 00:00:32.298
 And 0.0.3 allows only up to 0.0.4. Zero-point-zero is a gimlet eye.
 
 7
-00:00:32,298 --> 00:00:40,538
+00:00:32.298 --> 00:00:40.538
 In 0.x, the minor IS the major. 0.2.3 allows up to 0.3.0 — not 1.0.0.
 
 8
-00:00:40,538 --> 00:00:45,064
+00:00:40.538 --> 00:00:45.064
 Pre-releases precede their release: alpha, beta, rc. The ladder is ordered.
 
 9
-00:00:45,064 --> 00:00:48,686
+00:00:45.064 --> 00:00:48.686
 Build metadata is ignored in precedence. Always. Forever.
 
 10
-00:00:48,686 --> 00:00:52,613
+00:00:48.686 --> 00:00:52.613
 Order is not negotiable. The line remembers every promise.

@@ -1,49 +1,49 @@
 WEBVTT
 
 1
-00:00:02,867 --> 00:00:08,772
+00:00:02.867 --> 00:00:08.772
 Welcome to the Museum of Bad Releases. Every exhibit here has shipped. Some of them still ship.
 
 2
-00:00:08,800 --> 00:00:14,843
+00:00:08.800 --> 00:00:14.843
 Exhibit one: the stealth major. A minor release smuggling a breaking change past the caret gate.
 
 3
-00:00:14,843 --> 00:00:18,076
+00:00:14.843 --> 00:00:18.076
 It walks right through. The gate only checks the label.
 
 4
-00:00:18,133 --> 00:00:23,471
+00:00:18.133 --> 00:00:23.471
 Exhibit two: fun majors. Bumping the major for the confetti. The changelog reads: vibes.
 
 5
-00:00:23,471 --> 00:00:27,122
+00:00:23.471 --> 00:00:27.122
 Nothing broke. Everything was fine. The major was bumped anyway.
 
 6
-00:00:27,133 --> 00:00:35,345
+00:00:27.133 --> 00:00:35.345
 Exhibit three: 0.x purgatory. Estimated at 0.1.0 since 2019. Still 0.1.0.
 
 7
-00:00:35,345 --> 00:00:39,537
+00:00:35.345 --> 00:00:39.537
 Consumers survive 0.x by pinning exactly and never looking again.
 
 8
-00:00:39,537 --> 00:00:43,757
+00:00:39.537 --> 00:00:43.757
 Exhibit four: the continuously deployed service with no version door at all.
 
 9
-00:00:43,757 --> 00:00:50,212
+00:00:43.757 --> 00:00:50.212
 No door means no version. Version the API instead — /v1/, /v2/, anything.
 
 10
-00:00:50,212 --> 00:00:56,686
+00:00:50.212 --> 00:00:56.686
 Exhibit five: calendar versions. They do not translate. The package manager shrugs both into the bin.
 
 11
-00:00:56,746 --> 00:01:01,074
+00:00:56.746 --> 00:01:01.074
 And the mirror exhibit: the MAJOR sash. Wear it honestly, or not at all.
 
 12
-00:01:01,074 --> 00:01:04,517
+00:01:01.074 --> 00:01:04.517
 A MAJOR is a promise about the future. Wear it honestly.
