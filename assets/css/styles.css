@@ -572,7 +572,7 @@ video.lecture-video {
   outline: 1px solid var(--gold);
   outline-offset: 5px;
   border-radius: 2px;
-  max-width: 860px;
+  max-width: 960px;
   margin: 30px auto;
   padding: 44px 56px 48px;
   text-align: center;
@@ -601,13 +601,14 @@ video.lecture-video {
   display: flex;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  max-width: 660px;
+  max-width: 780px;
   margin: 24px auto 0;
   padding: 12px 0;
 }
 .cert-details .cd { flex: 1; padding: 0 10px; }
 .cert-details .dl { font-family: var(--sans); font-size: 0.58rem; font-weight: bold; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px; }
 .cert-details .dv { font-size: 0.95rem; font-weight: bold; color: var(--ink); }
+.cert-details .dv-id { white-space: nowrap; } /* a credential ID is one token; never hyphen-break it */
 
 .cert-lower { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 36px; text-align: left; }
 

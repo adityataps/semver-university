@@ -62,7 +62,7 @@
       '<p class="cert-body">has satisfied the requirements for the credential of <b>' + CREDENTIAL +
       "</b>, awarded upon successful completion of <i>" + COURSE + "</i> and the associated Final Examination.</p>" +
       '<div class="cert-details">' +
-      '<div class="cd"><div class="dl">Credential ID</div><div class="dv">' + SVU.escapeHtml(exam.certId) + "</div></div>" +
+      '<div class="cd"><div class="dl">Credential ID</div><div class="dv dv-id">' + SVU.escapeHtml(exam.certId) + "</div></div>" +
       '<div class="cd"><div class="dl">Final Score</div><div class="dv">' + exam.score + "/" + exam.total + " (" + exam.pct + "%)</div></div>" +
       '<div class="cd"><div class="dl">Achievement</div><div class="dv">' + SVU.escapeHtml(exam.rank) + "</div></div>" +
       '<div class="cd"><div class="dl">Issued</div><div class="dv">' + SVU.escapeHtml(exam.issuedVersion) + "</div></div>" +
