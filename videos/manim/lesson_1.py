@@ -62,13 +62,13 @@ class L1S2_Pyramid(Scene):
         for count in (3, 5, 7):
             rows.append(VGroup(*[self.tile() for _ in range(count)]).arrange(RIGHT, buff=0.12))
         pyramid = VGroup(*rows, base).arrange(DOWN, buff=0.18, aligned_edge=DOWN)
-        pyramid.move_to(LEFT * 1.2)
+        pyramid.move_to(LEFT * 2.0)
 
         downloads = VGroup(
-            mono("~1,500,000,000", 34, GOLD_SOFT, BOLD),
+            mono("~1,500,000,000", 26, GOLD_SOFT, BOLD),
             mono("downloads / week", 22, STEEL),
         ).arrange(DOWN, buff=0.2)
-        downloads.next_to(pyramid, RIGHT, buff=1.2)
+        downloads.move_to(RIGHT * 4.6)
 
         self.play(FadeIn(base), run_time=0.8)
         self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.4), run_time=1.5)
@@ -114,7 +114,7 @@ class L1S3_Collapse(Scene):
 class L1S4_TwoLedgers(Scene):
     def construct(self):
         set_bg(self)
-        divider = DashedLine(UP * 3.2, DOWN * 3.2, stroke_color=NAVY2, stroke_width=2)
+        divider = DashedLine(UP * 3.2, DOWN * 2.2, stroke_color=NAVY2, stroke_width=2)
         self.add(divider)
 
         # Left: bookkeeping — numbers that only count.
@@ -166,7 +166,7 @@ class L1S5_Seu(Scene):
         self.add_subcaption("SemVer University. The promises are fake. The curriculum is not.", duration=4)
 
         card = end_card("Lesson 1 — The Day the Padding Stopped")
-        card.move_to(ORIGIN)
+        card.move_to(UP * 0.55)
         self.play(FadeIn(card[0], scale=0.8), run_time=1.2)   # seal
         self.play(FadeIn(card[1]), FadeIn(card[2]), run_time=1.0)
 

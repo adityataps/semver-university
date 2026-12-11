@@ -121,7 +121,7 @@ class L5S3_Defense(Scene):
         ])
         sweat.move_to(developer.get_top() + RIGHT * 0.4)
         bubble = VGroup(
-            RoundedRectangle(corner_radius=0.15, width=3.0, height=0.9,
+            RoundedRectangle(corner_radius=0.15, width=3.8, height=0.9,
                              stroke_color=STEEL, stroke_width=2, fill_color=NAVY, fill_opacity=0.9),
             mono("but it was a typo!", 20, WHITE),
         )
@@ -136,8 +136,8 @@ class L5S3_Defense(Scene):
             Circle(radius=0.18, stroke_color=WHITE, stroke_width=2).shift(RIGHT * 0.95 + UP * 0.55),
         )
         judge.add(wig)
-        judge.move_to(RIGHT * 3.6 + UP * 0.8)
-        policy = mono("Immutable per institutional policy", 20, GOLD)
+        judge.move_to(RIGHT * 3.3 + UP * 0.8)
+        policy = mono("Immutable per institutional policy", 18, GOLD)
         policy.next_to(judge, DOWN, buff=0.5)
         self.play(FadeIn(judge, scale=0.85), run_time=1.0)
         self.play(Write(policy), run_time=1.0)
@@ -190,7 +190,7 @@ class L5S4_Verdict(Scene):
         self.play(broken.animate.set_color("#5a6280"), stamp.animate.set_opacity(0.55), run_time=1.2)
 
         line = mono("deprecate, don't delete", 26, GOLD_SOFT)
-        line.move_to(DOWN * 2.9)
+        line.move_to(DOWN * 2.6)
         self.play(Write(line), run_time=1.2)
         self.wait(1.5)
         fade_all(self)
@@ -213,15 +213,15 @@ class L5S5_Changelog(Scene):
             frame = RoundedRectangle(corner_radius=0.08, width=3.4, height=1.5,
                                      stroke_color=NAVY2, stroke_width=2,
                                      fill_color=NAVY, fill_opacity=0.6)
-            l = mono(left, 20, WHITE)
-            r = mono("→ " + right, 20, color, BOLD)
-            pair = VGroup(l, r).arrange(RIGHT, buff=0.3)
+            l = mono(left, 18, WHITE)
+            r = mono("→ " + right, 18, color, BOLD)
+            pair = VGroup(l, r).arrange(DOWN, buff=0.12)
             pair.move_to(frame)
             frames.add(VGroup(frame, pair))
         frames.arrange(RIGHT, buff=0.5)
         wall.add(frames)
 
-        kia = plaque("Keep a Changelog", "keepachangelog.com — the human face of semver", width=6.4, title_size=26)
+        kia = plaque("Keep a Changelog", "keepachangelog.com", width=6.4, title_size=26)
         kia.move_to(DOWN * 2.4)
 
         self.play(LaggedStart(*[FadeIn(f, shift=UP * 0.2) for f in frames], lag_ratio=0.3), run_time=1.5)
@@ -257,9 +257,9 @@ class L5S6_Certificate(Scene):
         immutable.rotate(6 * DEGREES).move_to(sheet.get_right() + LEFT * 1.4 + UP * 0.4)
 
         sigs = VGroup()
-        for x, label in ((RIGHT * 0.9, "Dean of Minor Bumps"), (RIGHT * 2.3, "President of Major Breaks")):
+        for x, label in ((LEFT * 0.35, "Dean of Minor Bumps"), (RIGHT * 1.85, "President of Major Breaks")):
             squig = zigzag(1.2, 0.22).move_to(sheet.get_bottom() + UP * 0.7 + x)
-            cap = mono(label, 11, "#20242f")
+            cap = mono(label, 9, "#20242f")
             cap.next_to(squig, DOWN, buff=0.12)
             sigs.add(VGroup(squig, cap))
 

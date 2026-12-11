@@ -99,7 +99,7 @@ class L4S3_FunMajors(Scene):
         confetti = VGroup(*[
             Rectangle(width=0.12, height=0.12, stroke_width=0,
                       fill_color=c, fill_opacity=0.9)
-            .shift(RIGHT * (i * 1.3 - 3.9) + UP * (2.2 + (i % 3) * 0.5))
+            .shift(RIGHT * (i * 0.8 - 4.4) + UP * (2.2 + (i % 3) * 0.5))
             for i, c in enumerate([GOLD, STEEL, GOLD_SOFT] * 4)
         ])
         self.play(FadeIn(tile, scale=0.8), run_time=0.8)
@@ -131,7 +131,7 @@ class L4S4_ZeroXPurgatory(Scene):
         self.play(Create(case), run_time=0.9)
         self.play(FadeIn(specimen), run_time=0.7)
 
-        consumer_fig = consumer(scale=0.8).move_to(LEFT * 4.6 + DOWN * 0.4)
+        consumer_fig = consumer(scale=0.8).move_to(LEFT * 4.2 + DOWN * 0.4)
         pin = VGroup(Dot(radius=0.06, color=DANGER), Line(DOWN * 0.25, UP * 0.1, stroke_color=DANGER, stroke_width=2))
         pin.move_to(specimen.get_right() + RIGHT * 0.5 + UP * 0.4)
         exact = mono("pinned exactly. forever.", 18, STEEL)
@@ -192,7 +192,7 @@ class L4S6_Untranslatable(Scene):
         set_bg(self)
         self.add_subcaption("Exhibit five: calendar versions. They do not translate. The package manager shrugs both into the bin.", duration=4)
 
-        plaque_t = plaque("EXHIBIT 5 — UNTRANSLATABLE VERSIONS", "v3.2.1 vs v2026.12", width=7.2, title_size=28)
+        plaque_t = plaque("EXHIBIT 5 — UNTRANSLATABLE VERSIONS", "v3.2.1 vs v2026.12", width=10.4, title_size=28)
         plaque_t.move_to(UP * 2.6)
         self.play(FadeIn(plaque_t, shift=DOWN * 0.2), run_time=1.0)
 

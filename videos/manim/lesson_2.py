@@ -94,7 +94,7 @@ class L2S2_Patch(Scene):
         )
         bug.next_to(z_box, DOWN, buff=0.9)
 
-        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 1.6 + LEFT * 3.4)
+        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 0.9 + LEFT * 3.4)
         laptop_ok = mono("working. as always.", 18, OK)
         laptop_ok.next_to(consumer_fig, DOWN, buff=0.3)
 
@@ -142,7 +142,7 @@ class L2S3_Minor(Scene):
         )
         gift.next_to(y_box, UP, buff=0.7)
 
-        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 1.6 + LEFT * 3.4)
+        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 0.9 + LEFT * 3.4)
         approve = mono("the consumer approves, cautiously", 18, OK)
         approve.next_to(consumer_fig, DOWN, buff=0.3)
 
@@ -184,7 +184,7 @@ class L2S4_Major(Scene):
             slots.add(VGroup(box, d, l))
         slots.arrange(RIGHT, buff=0.35).move_to(UP * 0.2)
 
-        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 1.9 + LEFT * 3.4)
+        consumer_fig = consumer(x=-3.6, scale=0.9).move_to(DOWN * 1.2 + LEFT * 3.4)
         fire = VGroup(*[
             Polygon(UP * 0.5, LEFT * 0.22, RIGHT * 0.22,
                     stroke_color="#e08a3c", stroke_width=1.5,
@@ -259,7 +259,7 @@ class L2S6_Seal(Scene):
         self.add_subcaption("Three numbers. Three promises. That is the whole ceremony.", duration=3)
 
         card = end_card("Lesson 2 — The Bump Ceremony")
-        card.move_to(ORIGIN)
+        card.move_to(UP * 0.55)
         self.play(FadeIn(card[0], scale=0.8), run_time=1.2)
         self.play(FadeIn(card[1]), FadeIn(card[2]), run_time=1.0)
 

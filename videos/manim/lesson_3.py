@@ -159,8 +159,8 @@ class L3S4_ZeroX(Scene):
         formula_b.move_to(UP * 2.2 + LEFT * 2.6)
         self.play(Write(formula_b), Create(span_b[1]), GrowFromCenter(span_b[0]), run_time=1.2)
 
-        note = mono("0.x: the minor is the major. read the changelog like it's billed hourly", 20, GOLD)
-        note.move_to(DOWN * 2.8)
+        note = mono("0.x: the minor is the major. read the changelog like it's billed hourly", 17, GOLD)
+        note.move_to(DOWN * 2.6)
         self.play(Write(note), run_time=1.4)
         self.wait(10.1)
         fade_all(self)
@@ -199,7 +199,7 @@ class L3S5_Ladder(Scene):
             mono("= ", 20, STEEL),
             mono("1.0.0+build.4821", 20, WHITE),
         ).arrange(RIGHT, buff=0.2)
-        build.move_to(RIGHT * 3.0 + UP * 2.2)
+        build.move_to(RIGHT * 2.6 + UP * 2.2)
         build_note = mono("+build is ignored in precedence.\nAlways. Forever.", 16, GOLD_SOFT)
         build_note.next_to(build, DOWN, buff=0.4)
         self.add_subcaption("Build metadata is ignored in precedence. Always. Forever.", duration=3)
@@ -215,7 +215,7 @@ class L3S6_Seal(Scene):
         self.add_subcaption("Order is not negotiable. The line remembers every promise.", duration=3)
 
         card = end_card("Lesson 3 — The Number Line")
-        card.move_to(ORIGIN)
+        card.move_to(UP * 0.55)
         self.play(FadeIn(card[0], scale=0.8), run_time=1.2)
         self.play(FadeIn(card[1]), FadeIn(card[2]), run_time=1.0)
 
