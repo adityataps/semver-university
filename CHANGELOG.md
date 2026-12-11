@@ -9,6 +9,14 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+### Added
+
+- SEO metadata on all eight pages: search keywords, canonical URLs on the
+  custom domain, Open Graph / Twitter cards with a dedicated 1200×630 card,
+  plus `robots.txt` and `sitemap.xml`. The home page also carries a JSON-LD
+  `Course` block. Invisible to students, legible to machines — the Office of
+  Version Integrity regards search engines as yet another form of examiner.
+
 ## [1.8.0] - 2026-12-11
 
 ### Added
