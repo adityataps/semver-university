@@ -14,7 +14,7 @@
 (function () {
   function el(sel) { return document.querySelector(sel); }
 
-  var COURSE = "Semantic Versioning: From Zero to Breaking Change";
+  var COURSE = "From 0.0.0 to Hero";
   var CREDENTIAL = "Principal SemVer Practitioner";
 
   /* Stylized signature squiggles: absolute cubic-bezier points in a 140x30
