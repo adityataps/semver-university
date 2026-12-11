@@ -100,10 +100,20 @@
     </div>
   </article>
 
-  <div class="video-slot">
-    <b>Lecture video (in storyboard):</b> "The Number Line" — a Manim scene showing exactly which
-    versions <code>^1.2.3</code> and <code>~1.2.3</code> admit, sliding along a real number line.
-    See <code>videos/storyboards/lesson-3.md</code>.
+  <div class="video-block">
+    <p class="video-title"><b>Lecture video:</b> "The Number Line" — 54 seconds, narrated.</p>
+    <div class="player-wrap">
+      <video class="lecture-video" id="lectureVideo" controls preload="metadata" playsinline
+             aria-label="Lesson 3 lecture: The Number Line">
+        <source src="videos/published/lesson-3.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English captions" src="videos/published/lesson-3.vtt">
+        Your browser does not support the video element. The Office of Version Integrity regrets the analog rollback.
+      </video>
+      <div class="player-controls">
+        <button type="button" class="btn btn-small btn-navy cc-toggle" data-video="lectureVideo" aria-pressed="false">Captions: OFF</button>
+        <span class="player-note">Narrated by the Office of Version Integrity.</span>
+      </div>
+    </div>
   </div>
 
   <div class="takeaway">
@@ -131,6 +141,7 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/player.js" defer></script>
 </body>
 </html>

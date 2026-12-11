@@ -414,6 +414,46 @@ pre code { background: none; border: none; padding: 0; color: inherit; }
 }
 .video-slot b { color: var(--navy); }
 
+/* ---------- Lecture player (v1.7.0) ---------- */
+.video-block {
+  margin: 28px 0;
+}
+
+.video-title {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.player-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+video.lecture-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.player-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* ---------- Quiz ---------- */
 
 .quiz-shell {

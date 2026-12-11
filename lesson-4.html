@@ -106,9 +106,20 @@
     </div>
   </article>
 
-  <div class="video-slot">
-    <b>Lecture video (in storyboard):</b> "Forbidden Bump Techniques" — a museum exhibit tour of
-    every way to misuse a version number. See <code>videos/storyboards/lesson-4.md</code>.
+  <div class="video-block">
+    <p class="video-title"><b>Lecture video:</b> "Forbidden Bump Techniques" — 65 seconds, narrated.</p>
+    <div class="player-wrap">
+      <video class="lecture-video" id="lectureVideo" controls preload="metadata" playsinline
+             aria-label="Lesson 4 lecture: Forbidden Bump Techniques">
+        <source src="videos/published/lesson-4.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English captions" src="videos/published/lesson-4.vtt">
+        Your browser does not support the video element. The Office of Version Integrity regrets the analog rollback.
+      </video>
+      <div class="player-controls">
+        <button type="button" class="btn btn-small btn-navy cc-toggle" data-video="lectureVideo" aria-pressed="false">Captions: OFF</button>
+        <span class="player-note">Narrated by the Office of Version Integrity.</span>
+      </div>
+    </div>
   </div>
 
   <div class="takeaway">
@@ -136,6 +147,7 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/player.js" defer></script>
 </body>
 </html>
