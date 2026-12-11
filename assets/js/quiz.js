@@ -1,6 +1,6 @@
 /* ============================================================
    SemVer University — Final Examination engine.
-   13-question pool, 10 drawn per attempt, 8 to pass.
+   14-question pool, 10 drawn per attempt, 8 to pass.
    The Office of Version Integrity believes in retryability.
    ============================================================ */
 
@@ -137,6 +137,17 @@
         { t: "Delete the repository and start fresh at 1.0.0" },
       ],
       why: "Published versions are immutable — a tag is a contract, and contracts do not get retconned. Consumers who already installed 1.2.3 keep it forever; a silent republish is a supply-chain attack on your own users. Yank, deprecate, supersede. Never rewrite history; history has consumers.",
+    },
+    {
+      tag: "chores",
+      q: "A release is queued. The diff contains exactly one commit: a README typo fix and two reworded paragraphs in CONTRIBUTING. No code, no build changes, nothing a consumer's program can observe. The release automation demands a version number. What do you feed it?",
+      options: [
+        { t: "Skip the release — semver versions the software, not the commit log. If the org insists on a number, PATCH is the only honest bump", ok: true },
+        { t: "1.3.0 — a MINOR: documentation counts as functionality" },
+        { t: "1.2.4-rc.1 — even docs changes deserve a pre-release phase" },
+        { t: "2.0.0 — the README is part of the contract, and rewording it breaks returning readers" },
+      ],
+      why: "Semver governs the interface between your package and its consumers; a typo fix changes none of it, and the spec has no bump category for \u201Cthe prose improved.\u201D If the machine demands a number, PATCH is the only door that promises nothing false: MINOR would advertise features you did not add, MAJOR would threaten consumers you did not break. The typos were deprecated at 0.0.1 and have been stable ever since.",
     },
     {
       tag: "finality",
