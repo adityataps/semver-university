@@ -9,6 +9,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-11
+
 ### Added
 
 - SEO metadata on all eight pages: search keywords, canonical URLs on the
@@ -16,6 +18,13 @@ Per institutional policy: published entries are never revised, only deprecated.
   plus `robots.txt` and `sitemap.xml`. The home page also carries a JSON-LD
   `Course` block. Invisible to students, legible to machines — the Office of
   Version Integrity regards search engines as yet another form of examiner.
+
+### Changed
+
+- The course is now titled "From 0.0.0 to Hero" — on the certificate
+  preview, the downloadable PDF, and the home page's JSON-LD `Course` block.
+  PDFs already downloaded keep the old title; per institutional policy, they
+  are not revised, only outlived.
 
 ## [1.8.0] - 2026-12-11
 
@@ -258,7 +267,8 @@ Per institutional policy: published entries are never revised, only deprecated.
 ### Known issues
 - None. (This statement is itself immutable.)
 
-[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/adityataps/semver-university/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/adityataps/semver-university/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/adityataps/semver-university/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/adityataps/semver-university/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/adityataps/semver-university/compare/v1.7.0...v1.7.1
