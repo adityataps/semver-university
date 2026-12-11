@@ -1,12 +1,14 @@
 # Lecture-video pipeline artifacts (see videos/README.md) —
-# pre-ignoring recordings the Council has not yet approved.
+# pre-ignoring recordings the Board of Examiners has not yet approved.
+# Scene SOURCE under videos/manim/ is committed; only rendered media and
+# the venv are ignored.
 videos/**/*.mp4
 videos/**/*.mov
 videos/**/*.wav
 videos/**/*.mp3
-videos/manim/
+videos/manim/media/
+videos/manim/.venv/
 videos/slides/
-manim/
 media/
 
 # OS noise
