@@ -1,6 +1,6 @@
 # SemVer University
 
-**A joke certification for semantic versioning — fake university, real curriculum.**
+**A certi-fiction for semantic versioning — fake university, real curriculum.**
 
 A (mostly fictitious) course on [Semantic Versioning](https://semver.org): five lessons on why
 version numbers exist, what `MAJOR.MINOR.PATCH` actually promises, pre-releases/metadata/ranges,
